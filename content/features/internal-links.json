@@ -1,0 +1,48 @@
+{
+  "id": "internal-links",
+  "title": "Internal Links (AI-Assisted)",
+  "description": "AI-assisted internal link suggestions powered by Elasticsearch. An editor sidebar lets journalists search for related articles to link to while writing, using keyword or free-text search against the full article index.",
+  "pmSummary": "While writing a story, journalists often need to link to related Al Jazeera articles for context. Internal Links makes this easy — a sidebar shows suggested articles to link to based on a keyword. Instead of searching manually in another tab, the journalist picks a suggestion and it inserts the link directly into their text.",
+  "whoUsesThis": "Journalists and editors writing articles who want to add internal links to related stories.",
+  "userFacing": "Not visible to readers as a separate feature — it just makes internal links in articles better and more consistent.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-internal-links/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "arc-mu-plugins/arc-internal-links/plugin.php",
+    "arc-mu-plugins/arc-internal-links/inc/namespace.php"
+  ],
+  "integrations": [
+    "Elasticsearch 8.x (via ElasticPress)"
+  ],
+  "flow": [
+    "Editor writes article, highlights text to link",
+    "Editor opens Internal Links sidebar",
+    "Editor types keyword or phrase",
+    "AJAX call to get_internal_links_articles endpoint",
+    "Elasticsearch returns up to 8 published articles sorted by date",
+    "Editor picks a result — link inserted into article content",
+    "Requires manage_internal_link capability to access"
+  ],
+  "restEndpoints": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/post-new.php?post_type=article",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/post-new.php?post_type=article",
+    "default": "https://wordpress.aljazeera.com/wp-admin/post-new.php?post_type=article"
+  },
+  "previewNote": "Sidebar panel in the article editor. Search for keywords to get link suggestions.",
+  "featureAudience": "editor",
+  "highlightSelector": "#wp-content-editor-tools, .mce-toolbar",
+  "highlightNote": "Internal Links suggestions appear in the TinyMCE editor sidebar while writing. The AI suggests related articles to link to based on the text you're writing.",
+  "highlightMode": "element"
+}

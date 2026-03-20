@@ -1,0 +1,55 @@
+{
+  "id": "news-wires",
+  "title": "News Wires",
+  "description": "Connects to an Azure-hosted GraphQL wire news API (wires-api.azurewebsites.net) and displays wire stories in a dedicated WP Admin panel. Editors can browse and import wire stories directly into article or opinion posts.",
+  "pmSummary": "News wires bring international wire stories (from agencies like Reuters, AFP, AP) directly into the CMS. Instead of editors copying and pasting from wire subscription emails, they browse a live feed inside WordPress and import a story with one click — which creates a pre-filled draft article ready for editing and publishing.",
+  "whoUsesThis": "Journalists and editors who work with wire news. Mainly used on AJE where wire volume is high.",
+  "userFacing": "Not directly visible to readers. Wire-imported articles look the same as any article once published.",
+  "status": "active",
+  "plugin": "client-mu-plugins/aj-wp-wires/",
+  "sites": [
+    "aje",
+    "aja"
+  ],
+  "featureFlags": [],
+  "files": [
+    "client-mu-plugins/aj-wp-wires/plugin.php",
+    "client-mu-plugins/aj-wp-wires/inc/class-wires-data.php",
+    "client-mu-plugins/aj-wp-wires/inc/class-wires-graphql-api.php",
+    "client-mu-plugins/aj-wp-wires/inc/class-wires-list.php",
+    "client-mu-plugins/aj-wp-wires/inc/modals.php"
+  ],
+  "integrations": [
+    "Azure GraphQL Wires API (wires-api.azurewebsites.net)"
+  ],
+  "flow": [
+    "WP Heartbeat polls for new wire story count every 15 seconds",
+    "Editor opens WP Admin → Wires panel",
+    "Editor browses stories filtered by source, priority, language, keyword",
+    "Editor clicks 'Import' on a wire story",
+    "System calls Wires GraphQL API for full story content",
+    "wp_insert_post() creates a draft article with wire content pre-filled",
+    "Post meta 'aj-wires-story-id' links the WP post back to the wire source",
+    "Editor reviews, edits, and publishes the imported article"
+  ],
+  "postMeta": {
+    "aj-wires-story-id": "Manual wire import — ID of the source wire story",
+    "aj-wires-story-id-auto": "Auto-matched import via Wires Assistant"
+  },
+  "siteSpecific": {
+    "aje": "Primary wire consumer — Reuters, AFP, AP feeds",
+    "aja": "Arabic wire feeds"
+  },
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/admin.php?page=wires",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/admin.php?page=wires",
+    "default": "https://wordpress.aljazeera.com/wp-admin/admin.php?page=wires"
+  },
+  "previewNote": "Found in WP Admin → Wires. Live wire feed with import buttons per story.",
+  "featureAudience": "editor",
+  "highlightSelector": ".wrap, #wpbody-content",
+  "highlightNote": "News Wires is a custom WP Admin page. Editors browse incoming wire stories (Reuters/AP/AFP) and import them into WordPress with one click.",
+  "highlightMode": "element"
+}

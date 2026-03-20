@@ -1,0 +1,37 @@
+{
+  "id": "live-draft",
+  "title": "Live Draft",
+  "description": "Allows editors to create a 'live draft' of a published article — a separate draft version that can be edited and published without affecting the live version.",
+  "pmSummary": "Editors can work on a 'shadow copy' of a published article — updating, expanding, or rewriting it — without touching what readers see. When ready, they publish the draft to replace the live version in one click. No accidental breaking of published stories.",
+  "whoUsesThis": "Editors and journalists who need to update a developing story without disrupting the live version.",
+  "userFacing": "Invisible to readers — the swap happens atomically when the draft is published.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/",
+  "sites": [
+    "aja",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "live-draft"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-core/inc/assets/js/admin-events-tracker.js"
+  ],
+  "flow": [
+    "Editor clicks 'Create Live Draft' from More Actions or Publish panel",
+    "System creates a draft copy of the published article",
+    "Editor works on the draft without affecting the live version",
+    "Editor publishes the draft to replace the live version"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/edit.php?post_type=live-draft",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/edit.php?post_type=live-draft",
+    "default": "https://wordpress.aljazeera.com/wp-admin/edit.php?post_type=live-draft"
+  },
+  "previewNote": "Found in WP Admin under Live Drafts. Can be promoted to a Live Blog from the editor.",
+  "featureAudience": "editor"
+}

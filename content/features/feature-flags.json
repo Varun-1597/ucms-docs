@@ -1,0 +1,51 @@
+{
+  "id": "feature-flags",
+  "title": "Feature Flags System",
+  "description": "Per-site feature flag system. Single codebase powers all 6 channels. Features are enabled/disabled per site via feature-directory.json. Admin override available per site.",
+  "pmSummary": "One codebase, six different channels — feature flags are what make this possible. Each channel has its own set of features turned on or off. Want to enable Live Blog for AJC but keep it off for AJD? One line in a config file. No separate codebases, no deployment per channel.",
+  "whoUsesThis": "Backend engineers turn flags on/off. Product team decides which features go where.",
+  "userFacing": "Invisible — readers just see the features that are relevant to their channel.",
+  "status": "active",
+  "plugin": "client-mu-plugins/aj-features/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "client-mu-plugins/aj-features/inc/flags.php",
+    "client-mu-plugins/aj-features/inc/namespace.php",
+    "client-mu-plugins/aj-features/inc/settings.php",
+    "wp-content/private/feature-directory.json",
+    "arc-mu-plugins/arc-features/inc/namespace.php",
+    "arc-mu-plugins/arc-features/inc/feature-directory.json"
+  ],
+  "mechanism": [
+    "feature-directory.json maps flag names to arrays of site codes",
+    "is_feature_enabled('flag-name') checks if current site code is in the array",
+    "Admin override available via WP Admin → ARC Settings → override_feature_set",
+    "Site code stored in WP option 'feature_set' (e.g. 'fantasia_ar' for AJA)"
+  ],
+  "siteConstants": {
+    "aja": "fantasia_ar",
+    "aje": "fantasia_en",
+    "ajc": "fantasia_ch",
+    "ajm": "fantasia_mu",
+    "ajb": "fantasia_ba",
+    "ajd": "fantasia_doc"
+  },
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/admin.php?page=arc-features",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/admin.php?page=arc-features",
+    "default": "https://wordpress.aljazeera.com/wp-admin/admin.php?page=arc-features"
+  },
+  "previewNote": "Found in WP Admin → ARC Features. Toggle features on/off per site.",
+  "featureAudience": "editor"
+}

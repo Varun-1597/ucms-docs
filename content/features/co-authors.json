@@ -1,0 +1,55 @@
+{
+  "id": "co-authors",
+  "title": "Co-Authors Plus",
+  "description": "Enables multiple author bylines on articles. Extends the standard Co-Authors Plus plugin with a custom REST API. Used in the wires import flow and CSV bulk imports to assign multiple authors or guest authors to a post.",
+  "pmSummary": "Articles at Al Jazeera often have multiple authors — a reporter in Gaza and a writer in Doha, for example. Co-Authors Plus lets editors assign multiple bylines to a single article. It also supports 'guest authors' — people with bylines who don't have WordPress login accounts (e.g. freelancers or external contributors).",
+  "whoUsesThis": "Editors assigning author credits. Freelancers/external contributors appear as guest authors without needing a WP login.",
+  "userFacing": "Multiple author names displayed in the article byline: 'By Reporter A and Reporter B'.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-co-author-plus-api/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "client-mu-plugins/co-authors-plus/",
+    "arc-mu-plugins/arc-co-author-plus-api/plugin.php",
+    "arc-mu-plugins/arc-co-author-plus-api/inc/class-rest-endpoint.php",
+    "arc-mu-plugins/arc-core/inc/co-author-customization.php"
+  ],
+  "integrations": [
+    "Co-Authors Plus (WordPress.org plugin)"
+  ],
+  "restEndpoints": [
+    "GET /wp-json/arc/v1/guest-users",
+    "POST /wp-json/arc/v1/guest-users",
+    "GET /wp-json/arc/v1/guest-users/{id}",
+    "PUT /wp-json/arc/v1/guest-users/{id}",
+    "DELETE /wp-json/arc/v1/guest-users/{id}"
+  ],
+  "flow": [
+    "Editor opens an article",
+    "Adds co-authors via the Co-Authors metabox",
+    "Can search existing WP users or create a guest-author profile",
+    "Guest author profiles stored as guest-author CPT (no WP login required)",
+    "On publish: all assigned authors included in REST API response",
+    "Frontend renders multiple bylines from the authors array"
+  ],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/sports/liveblog/2026/3/18/live-liverpool-vs-galatasaray-champions-league-last-16",
+    "aja": "https://www.aljazeera.net/news/2026/3/19/%D9%87%D9%84-%D8%AA%D8%B3%D8%B1%D8%B9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A",
+    "ajb": "https://balkans.aljazeera.net/news/"
+  },
+  "previewNote": "The Liverpool vs Galatasaray liveblog (AJE) has confirmed co-authors: Patrick Keddie and Adam Hancock. Co-Authors Plus shows multiple bylines below the article title.",
+  "featureAudience": "both",
+  "highlightSelector": "[class*=\"author\"], .author-name, .article-author, .byline",
+  "highlightNote": "Co-Authors Plus allows multiple authors per article. The byline shows all authors with links to their profiles.",
+  "highlightMode": "element"
+}

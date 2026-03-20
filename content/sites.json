@@ -1,0 +1,152 @@
+[
+  {
+    "code": "aja",
+    "name": "Al Jazeera Arabic",
+    "shortName": "AJA",
+    "description": "The main Arabic news channel",
+    "language": "Arabic",
+    "rtl": true,
+    "color": "#16a34a",
+    "website": "https://www.aljazeera.net",
+    "wpAdmin": "https://wordpress.aljazeera.net/wp-admin",
+    "graphql": "https://www.aljazeera.net/graphql",
+    "featureSet": "fantasia_ar",
+    "environments": {
+      "develop": {
+        "frontend": "https://develop.aja.aj-harbinger.com",
+        "graphql": "https://develop.aja.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.develop.aja.aj-harbinger.com/wp-admin"
+      },
+      "staging": {
+        "frontend": "https://staging.aja.aj-harbinger.com",
+        "graphql": "https://staging.aja.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.staging.aja.aj-harbinger.com/wp-admin"
+      }
+    }
+  },
+  {
+    "code": "aje",
+    "name": "Al Jazeera English",
+    "shortName": "AJE",
+    "description": "The main English news channel",
+    "language": "English",
+    "rtl": false,
+    "color": "#2563eb",
+    "website": "https://www.aljazeera.com",
+    "wpAdmin": "https://wordpress.aljazeera.com/wp-admin",
+    "graphql": "https://www.aljazeera.com/graphql",
+    "featureSet": "fantasia_en",
+    "environments": {
+      "develop": {
+        "frontend": "https://develop.aje.aj-harbinger.com",
+        "graphql": "https://develop.aje.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.develop.aje.aj-harbinger.com/wp-admin"
+      },
+      "staging": {
+        "frontend": "https://staging.aje.aj-harbinger.com",
+        "graphql": "https://staging.aje.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.staging.aje.aj-harbinger.com/wp-admin"
+      }
+    }
+  },
+  {
+    "code": "ajm",
+    "name": "Al Jazeera Mubasher",
+    "shortName": "AJM",
+    "description": "Arabic Mubasher live channel",
+    "language": "Arabic",
+    "rtl": true,
+    "color": "#d97706",
+    "website": "https://www.aljazeeramubasher.net",
+    "wpAdmin": "https://wordpress.mubasher.aljazeera.net/wp-admin",
+    "graphql": "https://www.aljazeeramubasher.net/graphql",
+    "featureSet": "fantasia_mu",
+    "environments": {
+      "develop": {
+        "frontend": "https://develop.ajm.aj-harbinger.com",
+        "graphql": "https://develop.ajm.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.develop.ajm.aj-harbinger.com/wp-admin"
+      },
+      "staging": {
+        "frontend": "https://staging.ajm.aj-harbinger.com",
+        "graphql": "https://staging.ajm.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.staging.ajm.aj-harbinger.com/wp-admin"
+      }
+    }
+  },
+  {
+    "code": "ajb",
+    "name": "Al Jazeera Balkans",
+    "shortName": "AJB",
+    "description": "Channel for Balkans countries",
+    "language": "Bosnian",
+    "rtl": false,
+    "color": "#7c3aed",
+    "website": "https://balkans.aljazeera.net",
+    "wpAdmin": "https://wordpress.ajb.aj-harbinger.com/wp-admin",
+    "graphql": "https://balkans.aljazeera.net/graphql",
+    "featureSet": "fantasia_ba",
+    "environments": {
+      "develop": {
+        "frontend": "https://develop.ajb.aj-harbinger.com",
+        "graphql": "https://develop.ajb.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.develop.ajb.aj-harbinger.com/wp-admin"
+      },
+      "staging": {
+        "frontend": "https://staging.ajb.aj-harbinger.com",
+        "graphql": "https://staging.ajb.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.staging.ajb.aj-harbinger.com/wp-admin"
+      }
+    }
+  },
+  {
+    "code": "ajc",
+    "name": "Al Jazeera Chinese",
+    "shortName": "AJC",
+    "description": "Chinese speaking audience channel",
+    "language": "Chinese",
+    "rtl": false,
+    "color": "#dc2626",
+    "website": "https://chinese.aljazeera.net",
+    "wpAdmin": "https://wordpress.chinese.aj-harbinger.com/wp-admin",
+    "graphql": "https://chinese.aljazeera.net/graphql",
+    "featureSet": "fantasia_ch",
+    "environments": {
+      "develop": {
+        "frontend": "https://develop.chinese.aj-harbinger.com",
+        "graphql": "https://develop.chinese.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.develop.chinese.aj-harbinger.com/wp-admin"
+      },
+      "staging": {
+        "frontend": "https://staging.chinese.aj-harbinger.com",
+        "graphql": "https://staging.chinese.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.staging.chinese.aj-harbinger.com/wp-admin"
+      }
+    }
+  },
+  {
+    "code": "ajd",
+    "name": "Al Jazeera Documentary",
+    "shortName": "AJD",
+    "description": "Documentary channel (non-news based)",
+    "language": "Arabic",
+    "rtl": true,
+    "color": "#0891b2",
+    "website": "https://doc.aljazeera.net",
+    "wpAdmin": "https://wordpress.doc.aljazeera.net/wp-admin",
+    "graphql": "https://doc.aljazeera.net/graphql",
+    "featureSet": "fantasia_doc",
+    "environments": {
+      "develop": {
+        "frontend": "https://develop.ajd.aj-harbinger.com",
+        "graphql": "https://develop.ajd.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.develop.ajd.aj-harbinger.com/wp-admin"
+      },
+      "staging": {
+        "frontend": "https://staging.ajd.aj-harbinger.com",
+        "graphql": "https://staging.ajd.aj-harbinger.com/graphql",
+        "wpAdmin": "https://wordpress.staging.ajd.aj-harbinger.com/wp-admin"
+      }
+    }
+  }
+]

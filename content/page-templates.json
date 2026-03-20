@@ -1,0 +1,265 @@
+[
+  {
+    "id": "homepage",
+    "title": "Homepage",
+    "slug": "homepage-template.php",
+    "pmSummary": "The main landing page of each channel. Editors curate the top stories, featured content and feed ordering here. Think of it as the newspaper's front page — fully manual or semi-automatic depending on how the layout is configured.",
+    "whoUsesThis": [
+      "Chief Editor",
+      "Copy Editor",
+      "Backend Editor"
+    ],
+    "userFacing": "Visitors see this when they open aljazeera.com or aljazeera.net",
+    "sites": [
+      "aja",
+      "ajb",
+      "ajc",
+      "ajd",
+      "aje",
+      "ajm"
+    ],
+    "featureFlag": null,
+    "layoutVariants": [
+      {
+        "key": "qid",
+        "label": "QID (Queen is Dead)",
+        "desc": "Classic 2-column layout. One large hero story, feed below."
+      },
+      {
+        "key": "one-featured",
+        "label": "One Featured",
+        "desc": "Single dominant hero story with supporting feed."
+      },
+      {
+        "key": "ten-featured",
+        "label": "Ten Featured",
+        "desc": "Ten stories featured in a grid above the feed."
+      },
+      {
+        "key": "three-column",
+        "label": "Three Column",
+        "desc": "Three editorial columns — top stories, category block, live blog slot."
+      },
+      {
+        "key": "hero-image",
+        "label": "Hero Image",
+        "desc": "Full-width hero image with overlaid headline."
+      },
+      {
+        "key": "takeover-livestream",
+        "label": "Takeover Livestream",
+        "desc": "Livestream player replaces the hero during live events (elections, breaking news)."
+      },
+      {
+        "key": "qid-election-banner",
+        "label": "Election Banner",
+        "desc": "QID with an election countdown banner injected above the fold."
+      }
+    ],
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│  HERO STORY (large image)  │\n│  Headline · Topic · Time   │\n├──────────────┬─────────────┤\n│  Story  Story│  Curated   │\n│  Story  Story│  Collection │\n│  Feed...     │  Opinion    │\n└──────────────┴─────────────┘",
+    "managedVia": "WP Admin → Pages → Homepage (with Homepage Template assigned)",
+    "relatedEndpoints": [
+      "/wp-json/arc/v1/homepage",
+      "/wp-json/arc/v1/homepage/_preview"
+    ],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/page/homepage.php",
+    "previewUrl": "https://www.aljazeera.com"
+  },
+  {
+    "id": "homepage-tab",
+    "title": "Homepage Tab",
+    "slug": "homepage-tab-template.php",
+    "pmSummary": "A tabbed variation of the homepage. Allows editors to build sub-sections of the homepage that users can switch between using tabs (e.g. 'Top Stories', 'Videos', 'Sports'). Each tab is a separate page with its own curation.",
+    "whoUsesThis": [
+      "Chief Editor",
+      "Backend Editor"
+    ],
+    "userFacing": "Tabs appear on the homepage navigation — clicking a tab loads a different content feed.",
+    "sites": [
+      "aja",
+      "aje"
+    ],
+    "featureFlag": "homepage-tab",
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│  [Tab 1] [Tab 2] [Tab 3]   │\n├────────────────────────────┤\n│  HERO STORY                │\n│  Story  Story  Story       │\n│  Feed...                   │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → Pages → (Homepage Tab Template assigned)",
+    "relatedEndpoints": [
+      "/wp-json/arc/v1/homepage/{slug}"
+    ],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/page/homepage-tab.php",
+    "previewUrl": "https://www.aljazeera.com"
+  },
+  {
+    "id": "article",
+    "title": "Article Page",
+    "slug": "(automatic — based on post type)",
+    "pmSummary": "The standard article/news story page. This is the most visited page type. It includes the article body, author, topics, related stories, share buttons, and optionally an audio player (Listen button) for TTS-enabled channels.",
+    "whoUsesThis": [
+      "All editorial roles"
+    ],
+    "userFacing": "The page readers land on when they click any news story.",
+    "sites": [
+      "aja",
+      "ajb",
+      "ajc",
+      "ajd",
+      "aje",
+      "ajm"
+    ],
+    "featureFlag": null,
+    "zones": [
+      "Breadcrumb (channel > topic > article)",
+      "Headline + Summary",
+      "Author byline + Published date",
+      "Listen button (TTS — AJE/AJA only)",
+      "Save / Share / Add to Google buttons",
+      "Hero image + caption/credit",
+      "Article body (text, embeds, images)",
+      "Tags / Topics",
+      "Related Stories",
+      "Opinion block (below article)",
+      "Newsletter signup (AJE only)"
+    ],
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│  Topic › Sub-topic          │\n│  HEADLINE                   │\n│  Summary paragraph          │\n│  Author · Date · 🎧 Listen  │\n│  [Save] [Share]             │\n├────────────────────────────┤\n│  ████ HERO IMAGE ████      │\n│  caption · credit           │\n├────────────────────────────┤\n│  Article body text...       │\n│  Inline image               │\n│  More body...               │\n├────────────────────────────┤\n│  Topics: [Gaza] [Israel]    │\n│  RELATED STORIES            │\n│  Story  Story  Story        │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → Articles → Edit",
+    "relatedEndpoints": [
+      "/wp-json/wp/v2/posts/{id}",
+      "/wp-json/arc/v1/multi-post/{id}"
+    ],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/article/post-type.php",
+    "previewUrl": "https://www.aljazeera.com/news/2026/3/19/iran-war-what-is-happening-on-day-20-of-us-israel-attacks"
+  },
+  {
+    "id": "topics-page",
+    "title": "Topic / Section Page",
+    "slug": "curated-topics.php",
+    "pmSummary": "A page dedicated to a specific topic, region or category (e.g. 'Gaza', 'Climate', 'Sports'). Editors can curate featured stories at the top while the rest auto-populates from the latest matching articles. Supports branding colours, countdown timers, and sponsor header bars.",
+    "whoUsesThis": [
+      "Chief Editor",
+      "Copy Editor",
+      "Backend Editor"
+    ],
+    "userFacing": "Users reach this by clicking a topic tag, a nav menu item, or a category link.",
+    "sites": [
+      "aja",
+      "ajb",
+      "ajc",
+      "ajd",
+      "aje",
+      "ajm"
+    ],
+    "featureFlag": null,
+    "extras": [
+      "Branding colour override",
+      "Countdown timer (elections)",
+      "Sponsor header bar",
+      "Sub-navigation tabs",
+      "Mega posts (large featured)"
+    ],
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│  [TOPIC HEADER: Gaza]      │\n│  Sub-nav: Latest · Videos  │\n├────────────────────────────┤\n│  MEGA STORY (hero)          │\n│  Story  Story               │\n├────────────────────────────┤\n│  Feed (auto-latest)         │\n│  Story  Story  Story        │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → Topics Page (custom section in sidebar)",
+    "relatedEndpoints": [
+      "/wp-json/arc/v1/topics-page",
+      "/wp-json/arc/v1/topics-page-feed"
+    ],
+    "file": "arc-mu-plugins/arc-core/inc/rest-api/class-topics-page-endpoint.php",
+    "previewUrl": "https://www.aljazeera.com/where/iran/"
+  },
+  {
+    "id": "video",
+    "title": "Video Page",
+    "slug": "video-template.php",
+    "pmSummary": "A dedicated page for browsing and watching videos. Shows a video player at the top and a grid of available videos below. Videos are managed via Brightcove CDN. Channels with heavy video output (AJE, AJA) use this as a key navigation destination.",
+    "whoUsesThis": [
+      "Backend Editor",
+      "Chief Editor"
+    ],
+    "userFacing": "Users visit this from the 'Videos' nav link — watch a clip or browse the archive.",
+    "sites": [
+      "aja",
+      "ajb",
+      "ajc",
+      "ajd",
+      "aje",
+      "ajm"
+    ],
+    "featureFlag": "content-types/videos",
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│  ██████ VIDEO PLAYER █████ │\n│  Title · Duration · Share  │\n├────────────────────────────┤\n│  Video Grid                 │\n│  [▶] [▶] [▶] [▶]          │\n│  [▶] [▶] [▶] [▶]          │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → Videos (post type) + Brightcove media library",
+    "relatedEndpoints": [
+      "/wp-json/arc/v1/bc-video-search"
+    ],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/video/post-type.php",
+    "previewUrl": "https://www.aljazeera.com/videos/"
+  },
+  {
+    "id": "live-broadcast",
+    "title": "Live Broadcast Page",
+    "slug": "live-broadcast-template.php",
+    "pmSummary": "A full-screen live video player page. Used for 24/7 live TV stream and during major live events. The livestream source can be switched (Brightcove player ID, YouTube channel ID) via CMS settings without a code deploy.",
+    "whoUsesThis": [
+      "Backend Editor",
+      "Chief Editor"
+    ],
+    "userFacing": "The 'Watch Live' page — full-screen TV channel live stream.",
+    "sites": [
+      "aja",
+      "ajd",
+      "aje",
+      "ajm"
+    ],
+    "featureFlag": "livestream",
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo         [LIVE]  │\n├────────────────────────────┤\n│                             │\n│  ████ LIVE STREAM █████    │\n│  Al Jazeera English LIVE   │\n│                             │\n├────────────────────────────┤\n│  Schedule · Other channels │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → ARC Settings → Livestream config",
+    "relatedEndpoints": [
+      "/wp-json/arc/v1/settings"
+    ],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/page/live-broadcast.php",
+    "previewUrl": "https://www.aljazeera.com/live/"
+  },
+  {
+    "id": "schedule",
+    "title": "TV Schedule Page",
+    "slug": "schedule-template.php",
+    "pmSummary": "Shows the TV broadcast schedule for the channel. Editors upload and manage the programme schedule grid from the CMS. Used by channels that broadcast TV programmes (AJE, AJA, AJD).",
+    "whoUsesThis": [
+      "Backend Editor"
+    ],
+    "userFacing": "The 'Schedule' or 'TV Guide' page — shows what's airing when on the TV channel.",
+    "sites": [
+      "aja",
+      "ajd",
+      "aje"
+    ],
+    "featureFlag": "tv-schedule",
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│  TV SCHEDULE               │\n│  Mon  Tue  Wed  Thu  Fri   │\n├────────────────────────────┤\n│  06:00  Morning Show       │\n│  08:00  News Hour          │\n│  10:00  Documentary        │\n│  ...                       │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → TV Schedule (custom admin page)",
+    "relatedEndpoints": [],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/page/schedule.php",
+    "previewUrl": "https://www.aljazeera.com/schedule/"
+  },
+  {
+    "id": "html-page",
+    "title": "Custom HTML Page",
+    "slug": "html-page-template.php",
+    "pmSummary": "A free-form HTML page for custom landing pages, special editorial projects, or marketing pages. Editors with the admin HTML page capability can inject custom HTML directly. Used sparingly for one-off pages that don't fit any other template.",
+    "whoUsesThis": [
+      "Site Manager",
+      "Administrator"
+    ],
+    "userFacing": "Varies — could be a special campaign page, an event page, or a custom editorial package.",
+    "sites": [
+      "aja",
+      "ajb",
+      "ajc",
+      "ajd",
+      "aje",
+      "ajm"
+    ],
+    "featureFlag": null,
+    "layoutPreview": "┌────────────────────────────┐\n│  NAV: Logo  Menu  Search   │\n├────────────────────────────┤\n│                             │\n│  [FREE-FORM HTML CONTENT]  │\n│  Custom layout, embeds,    │\n│  iframes, styled sections  │\n│                             │\n└────────────────────────────┘",
+    "managedVia": "WP Admin → Pages → (HTML Page Template assigned) — requires admin_html_page capability",
+    "relatedEndpoints": [],
+    "file": "arc-mu-plugins/arc-core/inc/post-types/page/html-page.php",
+    "previewUrl": "https://www.aljazeera.com"
+  }
+]

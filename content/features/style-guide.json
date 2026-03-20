@@ -1,0 +1,61 @@
+{
+  "id": "style-guide",
+  "title": "Style Guide",
+  "description": "A custom post type for editorial style rules combined with a TinyMCE content analyser. Each Style Guide entry stores 'suspect' words and their correct forms. The analyser scans article content and highlights any violations, supporting both English and Arabic.",
+  "pmSummary": "The Style Guide is Al Jazeera's own internal dictionary of editorial standards — preferred spellings, avoided words, correct terminology (e.g. 'occupied Palestinian territories' not 'disputed territories'). It automatically checks every article before publishing and highlights any language that doesn't follow AJ's editorial standards. The same tool also integrates legacy spell-check.",
+  "whoUsesThis": "All journalists and editors — the content analyser runs automatically. Style Guide entries are created and maintained by senior editors and language leads.",
+  "userFacing": "Not directly visible — but ensures editorial consistency in published articles. Editors see highlights/warnings in the article editor.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/inc/post-types/style-guide/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "content-types/style-guide",
+    "style-guide"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-core/inc/post-types/style-guide/post-type.php",
+    "arc-mu-plugins/arc-core/inc/post-types/style-guide/metabox.php",
+    "arc-mu-plugins/arc-core/inc/post-types/style-guide/content-analyser.php",
+    "arc-mu-plugins/arc-core/inc/styleguide/tiny-mce-plugin.php"
+  ],
+  "integrations": [
+    "External Spell Checker API (arc_spellchecker_url)",
+    "External Style Guide API (arc_styleguide_url)"
+  ],
+  "entryFields": {
+    "title": "The correct/preferred form of the word or phrase",
+    "suspects": "Wrong spellings or forms to detect in content",
+    "suggestions": "Recommended replacement text",
+    "notes": "Editorial guidance and context",
+    "entity_category": "Category taxonomy (Person, Organisation, Location etc.)",
+    "entity_type": "Type taxonomy"
+  },
+  "flow": [
+    "Editor clicks 'Style Guide Check' button (sgBtn) in TinyMCE",
+    "Content analyser strips HTML and lowercases article text",
+    "Every word/phrase checked against suspects list via AJAX",
+    "Matching suspects highlighted in editor",
+    "Editor sees suggestion and can accept or ignore",
+    "Arabic content also supported (RTL text analysis)"
+  ],
+  "siteSpecific": {
+    "aje": "English style guide entries",
+    "aja": "Arabic style guide entries"
+  },
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/edit.php?post_type=style-guide",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/edit.php?post_type=style-guide",
+    "default": "https://wordpress.aljazeera.com/wp-admin/edit.php?post_type=style-guide"
+  },
+  "previewNote": "Style Guide entries list in WP Admin. The analyser runs inside the article editor TinyMCE.",
+  "featureAudience": "editor"
+}

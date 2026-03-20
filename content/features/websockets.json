@@ -1,0 +1,48 @@
+{
+  "id": "websockets",
+  "title": "WebSockets / Real-time Updates",
+  "description": "Real-time push updates for Live Blog. When a liveblog-update is published, WordPress fires a GraphQL mutation to the WebSocket server which pushes the update to all connected frontend clients.",
+  "pmSummary": "The technology behind 'no refresh needed' live updates. When an editor saves a new live blog entry, it appears on every reader's screen within seconds — no page reload. This is what makes live blogs feel truly live.",
+  "whoUsesThis": "Invisible infrastructure — editors publish normally, readers benefit automatically.",
+  "userFacing": "Live blog updates appear instantly on screen without any action from the reader.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/inc/post-types/liveblog-update/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "websockets",
+    "websockets/live-blog",
+    "websockets/multi-region",
+    "websockets/live-blog/auto-update-toggle"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-core/inc/post-types/liveblog-update/post-type.php"
+  ],
+  "integrations": [
+    "AJ_WEBSOCKET_SERVER (primary)",
+    "AJ_WEBSOCKET_SERVER2 (multi-region secondary)"
+  ],
+  "flow": [
+    "liveblog-update saved/published",
+    "WordPress fires GraphQL mutation: updateLiveBlog(id: parent_post_id)",
+    "Mutation sent to AJ_WEBSOCKET_SERVER with wp-site header",
+    "Multi-region: also sent to AJ_WEBSOCKET_SERVER2",
+    "Connected frontend clients receive real-time push"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aja": "https://www.aljazeera.net/news/",
+    "aje": "https://www.aljazeera.com/news/",
+    "ajm": "https://www.aljazeeramubasher.net",
+    "default": "https://www.aljazeera.net/news/"
+  },
+  "previewNote": "Live blog posts update in real-time without page reload, powered by WebSockets.",
+  "featureAudience": "reader"
+}

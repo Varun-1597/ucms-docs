@@ -1,0 +1,43 @@
+{
+  "id": "push-notifications",
+  "title": "Push Notifications",
+  "description": "Send web and mobile push notifications to subscribers directly from the CMS. Supports OneSignal for mobile push and web push.",
+  "pmSummary": "Editors can send a push notification to all subscribers directly from the CMS when a breaking story goes out. Works for both browser push (web) and mobile app push (iOS/Android). Subscribers who opted in get the alert on their device immediately.",
+  "whoUsesThis": "Breaking news editors and digital producers. Readers who have opted in to notifications.",
+  "userFacing": "Browser popup notification or mobile app push — a headline + summary with a link to the story.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-notifications/",
+  "sites": [
+    "aja",
+    "ajb",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "arc-notifications/status",
+    "arc-notifications/web-push/cms",
+    "arc-notifications/web-push/frontend",
+    "arc-notifications/one-signal-mobile"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-notifications/inc/post-type/post-type.php",
+    "arc-mu-plugins/arc-notifications/inc/metaboxes/notifications-and-alerts/push-notification.php"
+  ],
+  "integrations": [
+    "OneSignal Web Push (ONESIGNAL_API_KEY_FOR_WEB)",
+    "OneSignal Mobile Push (ONESIGNAL_API_KEY_FOR_MOBILE)"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com",
+    "aja": "https://www.aljazeera.net",
+    "ajb": "https://balkans.aljazeera.net"
+  },
+  "previewNote": "The browser permission prompt appears on first visit. If you've already granted/denied permission, open in an Incognito window to see the prompt. Push notifications use the Web Push API.",
+  "featureAudience": "reader",
+  "highlightSelector": "body",
+  "highlightNote": "Push notifications use the browser's native permission prompt — no DOM element to highlight. Click \"Allow\" on the browser prompt when you first visit the site.",
+  "highlightMode": "page"
+}

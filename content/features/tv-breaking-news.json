@@ -1,0 +1,62 @@
+{
+  "id": "tv-breaking-news",
+  "title": "TV Breaking News",
+  "description": "Fetches breaking news items from the TNO (television news) Breaking News API using OAuth 2.0 client credentials every 2 minutes via WP Cron. Items are manually toggled by editors and exposed to the frontend via REST API.",
+  "pmSummary": "A dedicated breaking news ticker system for TV broadcast. Every 2 minutes, the CMS automatically pulls the latest breaking news items from a TV news wire (TNO). Editors in a dedicated admin panel can switch items on or off — controlling what appears in the live breaking news banner on screen and in the TV ticker.",
+  "whoUsesThis": "Breaking news editors and broadcast producers. Only users with the tv_breaking_news capability can manage items.",
+  "userFacing": "A breaking news banner at the top of the website and/or a TV ticker showing the latest 3 items.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-tv-breaking-news-api/",
+  "sites": [
+    "aja",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "breaking-news-communication-rest-endpoint",
+    "tv-breaking-news-auto-publish/status",
+    "tv-breaking-news-ticker-auto-publish/status"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-tv-breaking-news-api/inc/namespace.php",
+    "arc-mu-plugins/arc-tv-breaking-news-api/inc/tv-breaking-news-rest-api.php",
+    "arc-mu-plugins/arc-tv-breaking-news-api/inc/settings.php",
+    "arc-mu-plugins/arc-tv-breaking-news-api/inc/tv-breaking-news-admin-page.php"
+  ],
+  "integrations": [
+    "TNO Breaking News API (arc_tv_breaking_news_api_endpoint)",
+    "OAuth 2.0 Client Credentials"
+  ],
+  "flow": [
+    "WP Cron fires every 2 minutes (tv_breaking-news-2-min-cron-interval)",
+    "OAuth token obtained from TNO OAuth endpoint (cached as transient)",
+    "API called with sinceId to fetch only new items",
+    "Items older than 24 hours are discarded",
+    "New items stored in WP options",
+    "Editor toggles active/ticker_active per item in admin panel",
+    "REST API returns active items to frontend",
+    "?ticker=true returns latest 3 ticker-active items within 8-minute threshold"
+  ],
+  "restEndpoints": [
+    "GET /wp-json/arc/v1/tv-breaking-news",
+    "GET /wp-json/arc/v1/tv-breaking-news?ticker=true"
+  ],
+  "siteSpecific": {
+    "aja": "Arabic breaking news items — Mecca timezone",
+    "aje": "English breaking news items",
+    "ajm": "Mubasher live channel — high frequency updates"
+  },
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com",
+    "aja": "https://www.aljazeera.net",
+    "ajb": "https://balkans.aljazeera.net",
+    "ajm": "https://www.aljazeeramubasher.net"
+  },
+  "previewNote": "The breaking news ticker only shows when editors publish a breaking alert from WP Admin. It may not be visible right now — it appears as a scrolling red bar at the top of every page site-wide.",
+  "featureAudience": "both",
+  "highlightSelector": ".breaking-news, .ticker, [class*=\"breaking\"], [class*=\"ticker\"]",
+  "highlightNote": "Breaking news ticker appears at the top of the page when editors publish a breaking alert from WP Admin. It may not be active right now.",
+  "highlightMode": "element"
+}

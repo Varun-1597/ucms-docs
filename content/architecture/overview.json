@@ -1,0 +1,47 @@
+{
+  "id": "overview",
+  "title": "System Architecture",
+  "description": "uCMS is a headless WordPress CMS powering 6 Al Jazeera channels. WordPress acts as a pure content API backend. The frontend consumes content via REST API and GraphQL.",
+  "layers": [
+    {
+      "name": "CMS Backend",
+      "tech": "WordPress VIP (PHP 8)",
+      "repo": "AJ-Harbinger-WordPress",
+      "description": "Content creation, editorial workflow, feature flags, REST API",
+      "url": "https://wordpress.aljazeera.com/wp-admin"
+    },
+    {
+      "name": "GraphQL Middleware",
+      "tech": "Node.js / GraphQL",
+      "repo": "AJ-Harbinger-GraphQL",
+      "description": "Aggregates data from WordPress REST API, handles auth, caching, and data transformation",
+      "urls": {
+        "aja": "https://www.aljazeera.net/graphql",
+        "aje": "https://www.aljazeera.com/graphql"
+      }
+    },
+    {
+      "name": "Frontend",
+      "tech": "React (monorepo)",
+      "repo": "ucms",
+      "description": "React frontend consuming GraphQL API. Separate deployments per channel.",
+      "urls": {
+        "aja": "https://www.aljazeera.net",
+        "aje": "https://www.aljazeera.com"
+      }
+    }
+  ],
+  "infrastructure": {
+    "hosting": "WordPress VIP Go (Automattic)",
+    "cache": "Varnish → GraphQL object cache → REST API cache",
+    "search": "Elasticsearch 8.x (VIP Enterprise Search)",
+    "media": "AWS S3 (s3-media-sync)",
+    "email": "AWS SES (DR) / VIP Mail (production) / MailHog (local)",
+    "imageResize": "Tachyon (DR) / VIP Files (production)"
+  },
+  "multiSite": {
+    "mechanism": "Single codebase, feature flags per site",
+    "siteIdentifier": "WP option 'feature_set' (e.g. fantasia_ar for AJA)",
+    "flagFile": "wp-content/private/feature-directory.json"
+  }
+}

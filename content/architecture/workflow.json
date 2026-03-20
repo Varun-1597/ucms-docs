@@ -1,0 +1,46 @@
+{
+  "id": "workflow",
+  "title": "Editorial Workflow",
+  "description": "Articles and other content types follow an editorial workflow with distinct statuses before going live. The workflow status is a custom taxonomy called 'workflow-status'.",
+  "statuses": [
+    {
+      "slug": "in-progress",
+      "label": "In Progress",
+      "description": "Default status for new or unsaved posts",
+      "default": true
+    },
+    {
+      "slug": "ready-for-review",
+      "label": "Ready for Review",
+      "description": "Auto-assigned when a post is sent to pending review in WordPress"
+    },
+    {
+      "slug": "needs-copy-check",
+      "label": "Needs Copy Check",
+      "description": "Signals copy-editing is needed before publishing"
+    },
+    {
+      "slug": "complete",
+      "label": "Complete",
+      "description": "Required for audio generation on draft posts. Editors approve content.",
+      "unlocks": ["Audio generation (TTS)"]
+    },
+    {
+      "slug": "on-hold",
+      "label": "On Hold",
+      "description": "Blocks all editing and publishing. Only users with set_on_hold capability can apply or remove.",
+      "restrictedTo": "Users with set_on_hold capability (AJE only)",
+      "featureFlag": "capabilities/set_on_hold"
+    }
+  ],
+  "rules": [
+    "Posts with 'on-hold' status cannot be edited or deleted without set_on_hold capability",
+    "Posts with 'on-hold' status cannot be published — reverts to draft",
+    "Admin list views include a workflow status filter dropdown",
+    "Audio generation requires workflow status 'complete' for draft posts"
+  ],
+  "postTypes": [
+    "article", "opinion", "videos", "gallery", "blog", "episode",
+    "series", "podcast", "longform", "liveblog", "liveblog-update", "external-article"
+  ]
+}

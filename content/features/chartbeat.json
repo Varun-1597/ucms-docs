@@ -1,0 +1,50 @@
+{
+  "id": "chartbeat",
+  "title": "Chartbeat",
+  "description": "Real-time analytics platform for news publishers. Fetches most-popular articles and exposes them via REST API. Planned: 'View in Chartbeat' performance column in article listings.",
+  "pmSummary": "Chartbeat shows editors which articles are getting the most traffic right now. In the CMS article list, editors will soon see a 'Performance' column with a direct link to the Chartbeat dashboard for each story — no more switching tabs to check numbers.",
+  "whoUsesThis": "Editors and digital producers checking article performance. Also used by the frontend to power 'Most Read' sections.",
+  "userFacing": "Powers the 'Most Read' / 'Most Popular' widget on the homepage and article pages.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-chartbeat-loader/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "arc-mu-plugins/arc-chartbeat-loader/inc/namespace.php",
+    "arc-mu-plugins/arc-chartbeat-loader/inc/class-chartbeat-loader.php",
+    "arc-mu-plugins/arc-chartbeat-loader/inc/class-rest-endpoint.php"
+  ],
+  "integrations": [
+    "Chartbeat API (api.chartbeat.com/live/)"
+  ],
+  "restEndpoints": [
+    "GET /wp-json/arc/v1/mostpopular"
+  ],
+  "upcomingFeatures": [
+    "Performance column with 'View in Chartbeat' link in Articles and Opinion listings (UCMS-21293)",
+    "Amplitude tracking for Chartbeat link clicks (UCMS-21462)"
+  ],
+  "tickets": [
+    "UCMS-21293",
+    "UCMS-21462"
+  ],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/edit.php?post_type=article",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/edit.php?post_type=article",
+    "default": "https://wordpress.aljazeera.com/wp-admin/edit.php?post_type=article"
+  },
+  "previewNote": "Shows a 'Performance' column in article and opinion listings with a link to Chartbeat.",
+  "featureAudience": "editor",
+  "highlightSelector": ".column-chartbeat_performance, td.chartbeat_performance",
+  "highlightNote": "The Chartbeat Performance column appears in the WP Admin Articles and Opinions list tables. Click \"View in Chartbeat\" to see real-time article analytics.",
+  "highlightMode": "element"
+}

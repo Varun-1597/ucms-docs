@@ -1,0 +1,79 @@
+{
+  "id": "listen-to-article",
+  "title": "Listen to Article (TTS)",
+  "description": "Automatically generates audio versions of articles using GCP Text-to-Speech, allowing users to listen instead of read.",
+  "pmSummary": "Readers can press a 'Listen' button on articles and hear the story read aloud — no app needed. The audio is auto-generated when an article is published, usually ready within a few minutes. Currently live on AJE (English) and being rolled out for AJA (Arabic).",
+  "whoUsesThis": "Readers / end users. Editors don't need to do anything — audio generates automatically on publish.",
+  "userFacing": "A 'Listen (X mins)' button appears at the top of the article page. The audio plays inline.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-audio-playback/",
+  "sites": [
+    "aje",
+    "aja"
+  ],
+  "featureFlags": [
+    "arc-listen-to-article/status",
+    "arc-listen-to-article-auto-generate/status"
+  ],
+  "postTypes": [
+    "article",
+    "opinion"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-audio-playback/plugin.php",
+    "arc-mu-plugins/arc-audio-playback/inc/namespace.php",
+    "arc-mu-plugins/arc-audio-playback/inc/rest-api.php",
+    "arc-mu-plugins/arc-audio-playback/inc/settings.php",
+    "arc-mu-plugins/arc-audio-playback/inc/class-gcp-workflow-client.php",
+    "arc-mu-plugins/arc-audio-playback/inc/class-gcp-pubsub-client.php",
+    "arc-mu-plugins/arc-audio-playback/inc/class-gcp-cloud-tasks-client.php"
+  ],
+  "integrations": [
+    "GCP Workflows",
+    "GCP Cloud Tasks",
+    "GCP PubSub",
+    "GCP TTS Service"
+  ],
+  "siteSpecific": {
+    "aje": "English voice — enabled",
+    "aja": "Arabic voice — being enabled (UCMS-21506)"
+  },
+  "flow": [
+    "Article published",
+    "handle_post_save() checks feature flags + category rules",
+    "call_tts_api() dispatches to GCP Cloud Tasks",
+    "GCP Workflow runs TTS → generates audio → stores in CDN",
+    "GCP publishes completion to PubSub topic",
+    "WP Cron pulls PubSub every 120s",
+    "Saves audio_cdn_url + duration to post meta",
+    "REST API exposes audioPlaybackUrl to frontend"
+  ],
+  "postMeta": {
+    "audio_playback_url": "CDN URL of generated audio",
+    "audio_generation_status": "pending / processing / completed / failed",
+    "audio_duration": "Duration in seconds",
+    "audio_job_id": "GCP Workflow execution ID",
+    "audio_retry_count": "Number of retries"
+  },
+  "restEndpoints": [
+    "GET /wp-json/arc/v1/arc-audio/generation-status/{post_id}",
+    "POST /wp-json/arc/v1/arc-audio/generation-status/{post_id}"
+  ],
+  "tickets": [
+    "UCMS-21506",
+    "UCMS-19988",
+    "UCMS-20335",
+    "UCMS-20908"
+  ],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/sports/2026/3/19/senegal-instruct-lawyers-while-cafs-motsepe-defends-moroccos-afcon-award",
+    "aja": "https://www.aljazeera.net/news/2026/3/19/%D9%87%D9%84-%D8%AA%D8%B3%D8%B1%D8%B9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A",
+    "ajb": "https://balkans.aljazeera.net/sport/2026/3/19/senegal-traži-pravdu"
+  },
+  "previewNote": "Look for the 'Listen (X min)' button in the share bar near the article title. The .article-listen-container class must be present and active — not all articles have TTS enabled.",
+  "highlightSelector": "[data-testid=\"listen-to-article-button\"]",
+  "highlightNote": "Look for the \"Listen (X min)\" button near the article title — click it to start audio playback.",
+  "highlightMode": "element"
+}

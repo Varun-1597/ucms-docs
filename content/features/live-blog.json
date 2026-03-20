@@ -1,0 +1,64 @@
+{
+  "id": "live-blog",
+  "title": "Live Blog",
+  "description": "Real-time blog updates with WebSocket push notifications and locale-aware timestamps. Hierarchical post type where liveblog-update posts are children of a liveblog.",
+  "pmSummary": "Live Blogs let editors publish rapid-fire updates during breaking news events — like a running commentary. Each update appears on the page instantly (no reader refresh needed) via WebSocket push. Think live match coverage or a political crisis unfolding in real time.",
+  "whoUsesThis": "Editors and journalists — they create updates from the CMS in real time. Readers see them instantly.",
+  "userFacing": "A live blog page with timestamped entries that update automatically. A red 'LIVE' badge shows it's active.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-live-blog/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "content-types/liveblog",
+    "live-blog",
+    "websockets/live-blog",
+    "websockets"
+  ],
+  "postTypes": [
+    "liveblog",
+    "liveblog-update"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-live-blog/inc/namespace.php",
+    "arc-mu-plugins/arc-core/inc/post-types/liveblog/post-type.php",
+    "arc-mu-plugins/arc-core/inc/post-types/liveblog-update/post-type.php"
+  ],
+  "integrations": [
+    "WebSocket server (AJ_WEBSOCKET_SERVER)",
+    "GraphQL mutation"
+  ],
+  "siteSpecific": {
+    "aja": "Arabic timestamps — Mecca time (live-blog/time/arabic)",
+    "ajb": "Bosnian timestamp format (live-blog/time/bosnian)",
+    "ajc": "Chinese timestamp format (live-blog/time/chinese)",
+    "ajm": "Arabic timestamps — Mecca time (live-blog/time/arabic)"
+  },
+  "flow": [
+    "Editor creates liveblog parent post",
+    "Editor publishes liveblog-update child post",
+    "WebSocket mutation fires to AJ_WEBSOCKET_SERVER",
+    "Frontend receives real-time update",
+    "Cron cleanup removes 'live' flag from blogs not updated in 24h"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/sports/liveblog/2026/3/18/live-liverpool-vs-galatasaray-champions-league-last-16",
+    "aja": "https://www.aljazeera.net/news/liveblog/2026/3/18/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D9%85%D9%82%D8%AA%D9%84",
+    "ajb": "https://balkans.aljazeera.net/sport/liveblog/2026/3/18/live-liverpool-galatasaray",
+    "ajm": "https://www.aljazeeramubasher.net/news/"
+  },
+  "previewNote": "Live blog URLs are tied to current events. The Liverpool CL liveblog (AJE) and Iran War liveblog (AJA) are active Mar 2026. If they expire, find the latest liveblog from the Sports or News section.",
+  "featureAudience": "both",
+  "highlightSelector": ".liveblog",
+  "highlightNote": "The entire page is the Live Blog feature. Updates stream in real-time via WebSockets. Look for the \"LIVE\" badge in the header.",
+  "highlightMode": "section"
+}

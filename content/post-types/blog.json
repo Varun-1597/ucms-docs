@@ -1,0 +1,1 @@
+{ "id": "blog", "slug": "blog", "label": "Blog", "plural": "Blogs", "description": "Blog posts — longer-form editorial content.", "sites": ["aja","ajb","ajd","ajm"], "featureFlag": "content-types/blog", "audioGeneration": false, "audioPlayback": true, "permalink": "/blogs/%year%/%monthnum%/%day%/%postname%", "file": "arc-mu-plugins/arc-core/inc/post-types/blog/post-type.php" }

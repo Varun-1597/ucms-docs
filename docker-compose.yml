@@ -1,0 +1,12 @@
+services:
+  docs:
+    build: .
+    ports:
+      - "4001:4001"
+    volumes:
+      - ./content:/app/content
+    environment:
+      - GITHUB_PAT=${GITHUB_PAT}
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+      - GITHUB_REPOS=${GITHUB_REPOS:-ALJAZEERAPLUS/AJ-Harbinger-WordPress,ALJAZEERAPLUS/AJ-Harbinger-GraphQL,ALJAZEERAPLUS/ucms}
+      - PORT=4001

@@ -1,0 +1,94 @@
+{
+  "id": "integrations",
+  "title": "External Integrations",
+  "description": "All external services connected to the uCMS WordPress backend.",
+  "integrations": [
+    {
+      "name": "GCP Workflows",
+      "purpose": "Executes TTS audio generation pipeline",
+      "auth": "GCP Service Account (ARC_GCP_SERVICE_ACCOUNT_KEY env var)",
+      "used_by": ["Listen to Article"]
+    },
+    {
+      "name": "GCP Cloud Tasks",
+      "purpose": "Rate-limited queue for dispatching GCP Workflow executions",
+      "auth": "GCP Service Account",
+      "used_by": ["Listen to Article"]
+    },
+    {
+      "name": "GCP PubSub",
+      "purpose": "Receives TTS completion status messages from GCP Workflow",
+      "auth": "GCP Service Account",
+      "used_by": ["Listen to Article"]
+    },
+    {
+      "name": "Elasticsearch 8.x",
+      "purpose": "Powers WordPress admin search and internal link suggestions",
+      "auth": "ELASTICSEARCH_USERNAME / ELASTICSEARCH_PASSWORD",
+      "used_by": ["Enterprise Search", "Internal Links"]
+    },
+    {
+      "name": "Amplitude",
+      "purpose": "CMS editor event tracking and analytics",
+      "auth": "API key in WP options",
+      "endpoint": "https://api2.amplitude.com/2/httpapi",
+      "used_by": ["Amplitude Analytics"]
+    },
+    {
+      "name": "Chartbeat",
+      "purpose": "Real-time article performance data and most-popular feed",
+      "auth": "API key in WP options",
+      "endpoint": "https://api.chartbeat.com/live/",
+      "used_by": ["Chartbeat"]
+    },
+    {
+      "name": "Brightcove",
+      "purpose": "Video CDN — manage and embed video content",
+      "auth": "API credentials in WP options",
+      "used_by": ["Brightcove Video"]
+    },
+    {
+      "name": "OneSignal",
+      "purpose": "Web and mobile push notifications",
+      "auth": "ONESIGNAL_API_KEY_FOR_WEB / ONESIGNAL_API_KEY_FOR_MOBILE env vars",
+      "used_by": ["Push Notifications"]
+    },
+    {
+      "name": "Brevo (Sendinblue)",
+      "purpose": "Transactional email and newsletter delivery",
+      "auth": "BREVO_API_KEY env var",
+      "used_by": ["Newsletter"]
+    },
+    {
+      "name": "StatsPerform (Opta)",
+      "purpose": "Sports fixtures and match statistics",
+      "auth": "STATSPERFORM_KEY env var",
+      "used_by": ["StatsPerform Sports"]
+    },
+    {
+      "name": "AWS S3",
+      "purpose": "Media library backup and sync",
+      "auth": "AWS credentials",
+      "used_by": ["Media Storage"]
+    },
+    {
+      "name": "WebSocket Server",
+      "purpose": "Real-time liveblog update push to frontend clients",
+      "auth": "wp-site header",
+      "envVars": ["AJ_WEBSOCKET_SERVER", "AJ_WEBSOCKET_SERVER2"],
+      "used_by": ["Live Blog", "WebSockets"]
+    },
+    {
+      "name": "X (Twitter)",
+      "purpose": "Auto-share published articles to X",
+      "auth": "X_API_CREDENTIALS / X_API_CREDENTIALS_AJENEWS env vars",
+      "used_by": ["Auto-share for X"]
+    },
+    {
+      "name": "Slack",
+      "purpose": "Cron job status alerts and X publishing status notifications",
+      "auth": "SLACK_WEBHOOK_URL_FOR_CRON_STATUS / SLACK_WEBHOOK_URL_FOR_X_PUBLISHING_STATUS",
+      "used_by": ["Internal alerts"]
+    }
+  ]
+}

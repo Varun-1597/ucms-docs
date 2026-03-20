@@ -1,0 +1,65 @@
+{
+  "id": "ai-proofreader",
+  "title": "AI Proofreader",
+  "description": "AI-powered grammar and spelling correction built into the TinyMCE article editor. Supports multiple AI models (GPT-4o, Claude Haiku, Gemini 2.5 Flash, Grok). Tracks usage per revision via post meta.",
+  "pmSummary": "Editors get a built-in AI assistant that checks grammar and spelling as they write — similar to Grammarly but embedded directly inside the article editor. When corrections are applied, it's recorded in the revision history so editors and chiefs can see exactly when proofreading happened.",
+  "whoUsesThis": "Journalists and editors writing articles. Chiefs can see in revision history whether proofreading was used before publishing.",
+  "userFacing": "A proofreader button in the article editor toolbar. Suggested corrections appear highlighted inline.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/inc/post-types/grammar-tool-tracking.php",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "arc-ai-editor/spelling-grammar"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-core/inc/post-types/grammar-tool-tracking.php",
+    "arc-mu-plugins/arc-core/inc/site-meta/arc-ai-prompts-settings.php",
+    "arc-mu-plugins/arc-core/inc/styleguide/tiny-mce-plugin.php",
+    "arc-mu-plugins/arc-core/inc/post-types/assets/js/tinymce-arc-ai-editor.js"
+  ],
+  "aiModels": [
+    "GPT-4o",
+    "Claude Haiku 4.5",
+    "Claude Haiku 3",
+    "Gemini 2.5 Flash",
+    "Grok 4 Fast"
+  ],
+  "postMeta": {
+    "_arc_grammar_tool_used": "Timestamp of when proofreader was last applied (stored per revision)"
+  },
+  "flow": [
+    "Editor writes or edits an article",
+    "Editor clicks 'Proofreader' button in TinyMCE toolbar",
+    "Article text sent to configured AI model via arc-ai-prompts-settings",
+    "AI returns grammar/spelling suggestions",
+    "Editor reviews and applies corrections inline",
+    "On apply: _arc_grammar_tool_used timestamp saved to post meta",
+    "Revision history shows 'Proofreader Used: Yes at [datetime]'"
+  ],
+  "integrations": [
+    "OpenAI (GPT-4o)",
+    "Anthropic Claude (Haiku)",
+    "Google Gemini 2.5",
+    "xAI Grok"
+  ],
+  "siteSpecific": {},
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/post-new.php?post_type=article",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/post-new.php?post_type=article",
+    "default": "https://wordpress.aljazeera.com/wp-admin/post-new.php?post_type=article"
+  },
+  "previewNote": "Appears as a button in the TinyMCE toolbar when editing any Article post.",
+  "featureAudience": "editor",
+  "highlightSelector": "#wp-content-editor-tools, .wp-editor-area, #content_ifr",
+  "highlightNote": "The AI Proofreader adds a \"Proofread\" button to the TinyMCE editor toolbar inside WP Admin. Only visible when editing an article.",
+  "highlightMode": "element"
+}

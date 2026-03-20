@@ -1,0 +1,48 @@
+{
+  "id": "brightcove",
+  "title": "Brightcove Video",
+  "description": "Brightcove CDN integration for video management. Editors can browse, embed and manage Brightcove videos directly from the WordPress media library.",
+  "pmSummary": "All video content is hosted on Brightcove's cloud platform. Editors search and embed videos directly within the WordPress editor — no separate upload step. Brightcove handles video encoding, CDN delivery, and the player itself.",
+  "whoUsesThis": "Video producers and editors embedding video into articles. The video team manages the Brightcove library.",
+  "userFacing": "Embedded video player within articles and on dedicated video pages.",
+  "status": "active",
+  "plugin": "client-mu-plugins/brightcove-video-connect/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "brightcove",
+    "playlist/brightcove/playback-api",
+    "playlist/brightcove/cms-api"
+  ],
+  "files": [
+    "client-mu-plugins/brightcove-video-connect/",
+    "arc-mu-plugins/arc-core/inc/rest-api/class-bc-video-search-endpoint.php"
+  ],
+  "restEndpoints": [
+    "GET /wp-json/arc/v1/bc-video-search"
+  ],
+  "siteSpecific": {
+    "aja": "Brightcove Playback API + CMS API enabled",
+    "aje": "Brightcove Playback API + CMS API enabled"
+  },
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/video/",
+    "aja": "https://www.aljazeera.net/video/",
+    "ajb": "https://balkans.aljazeera.net/video/",
+    "ajm": "https://www.aljazeeramubasher.net/"
+  },
+  "featureAudience": "both",
+  "highlightSelector": ".vjs-tech, [class*=\"video-js\"], .bc-player, amp-brightcove",
+  "highlightNote": "The Brightcove video player is embedded in articles and video pages. AJE/AJA use Brightcove as their primary video CMS and player.",
+  "highlightMode": "element",
+  "previewNote": "Brightcove player is embedded on all video and article pages. The video player component uses the Brightcove SDK — playback, ads, and analytics all flow through Brightcove."
+}

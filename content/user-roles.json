@@ -1,0 +1,113 @@
+[
+  {
+    "id": "administrator",
+    "title": "Administrator",
+    "pmSummary": "Full access to everything in the CMS. Typically held by tech leads and senior platform engineers. Not a day-to-day editorial role.",
+    "whoIsThis": "Platform/engineering team",
+    "canDo": ["Everything — full CMS control", "Manage users and roles", "Change site settings", "Publish any content"],
+    "cannotDo": [],
+    "isCustom": false,
+    "tier": 1
+  },
+  {
+    "id": "site_manager",
+    "title": "Site Manager",
+    "pmSummary": "Top editorial tier. Can do everything a Chief Editor can, plus manage sponsored content and countries taxonomy. Feature-flagged — only available on sites that enable it.",
+    "whoIsThis": "Head of editorial / Digital Managing Editor",
+    "canDo": ["All Chief Editor capabilities", "Manage sponsored content", "Manage countries taxonomy", "Put stories on hold", "Promote users to admin"],
+    "cannotDo": ["Cannot change platform/technical settings"],
+    "isCustom": true,
+    "featureFlag": "capabilities/site_manager",
+    "tier": 2
+  },
+  {
+    "id": "chief_editor",
+    "title": "Chief Editor",
+    "pmSummary": "Senior editorial role. Can publish, edit and delete any content. Manages internal links, TV breaking news, and has full workflow control including putting stories 'on hold'.",
+    "whoIsThis": "Executive / Senior Editor",
+    "canDo": ["Publish / edit / delete any post type", "Manage TV breaking news", "Manage internal links", "Set stories on hold", "Create/edit newsletters", "Change post slugs", "Modify publish dates", "Manage menus", "Delete permanently published stories"],
+    "cannotDo": ["Cannot promote users to admin", "Cannot change site settings"],
+    "isCustom": true,
+    "tier": 3
+  },
+  {
+    "id": "copy_editor",
+    "title": "Copy Editor",
+    "pmSummary": "Mid-senior editorial role. Can publish and edit any article, change slugs, modify dates. Primarily focused on editing and quality control before and after publish.",
+    "whoIsThis": "Copy editor / Sub-editor",
+    "canDo": ["Publish / edit / delete posts", "Change post slugs", "Modify publish dates", "Create newsletters (if flagged)", "Bypass post date checks"],
+    "cannotDo": ["Cannot manage TV breaking news", "Cannot put stories on hold", "Cannot manage internal links"],
+    "isCustom": true,
+    "tier": 4
+  },
+  {
+    "id": "backend_editor",
+    "title": "Backend Editor",
+    "pmSummary": "Technical editorial role. Full publish rights but focused on CMS configuration — page templates, menus, settings — rather than daily editorial workflow.",
+    "whoIsThis": "Digital Producer / CMS Manager",
+    "canDo": ["Publish / edit any content", "Manage page templates", "Manage menus (wp_menus)", "Change site meta settings"],
+    "cannotDo": ["Cannot put stories on hold", "Cannot manage internal links"],
+    "isCustom": true,
+    "tier": 4
+  },
+  {
+    "id": "editor",
+    "title": "Editor",
+    "pmSummary": "Standard WordPress editor. Can publish and edit all posts. The base editorial role given to journalists who are also responsible for publishing their own work.",
+    "whoIsThis": "Senior Journalist / Section Editor",
+    "canDo": ["Publish / edit / delete any post", "Upload media", "Manage categories and tags"],
+    "cannotDo": ["Cannot change slugs after publish", "Cannot modify publish dates", "Cannot manage menus"],
+    "isCustom": false,
+    "tier": 5
+  },
+  {
+    "id": "seo_editor",
+    "title": "SEO Editor",
+    "pmSummary": "Read + limited edit access specifically for SEO work. Can edit posts and taxonomies but cannot create new content or delete anything. Ideal for an external SEO agency.",
+    "whoIsThis": "SEO specialist / External SEO agency",
+    "canDo": ["Edit existing posts (cannot create or delete)", "Edit taxonomy terms", "Upload media"],
+    "cannotDo": ["Cannot create new articles", "Cannot delete content", "Cannot publish"],
+    "isCustom": true,
+    "tier": 6
+  },
+  {
+    "id": "sponsored_content_editor",
+    "title": "Sponsored Content Editor",
+    "pmSummary": "Restricted role for managing sponsored/paid content only. Cannot access regular editorial content. Requires the manage_sponsored_content capability to create, edit or delete sponsored posts.",
+    "whoIsThis": "Commercial / Branded content team",
+    "canDo": ["Create / edit / delete sponsored content posts", "Upload media for sponsored content"],
+    "cannotDo": ["Cannot access regular articles or opinions", "Cannot publish to main news feed"],
+    "isCustom": true,
+    "tier": 6
+  },
+  {
+    "id": "access_manager",
+    "title": "Access Manager",
+    "pmSummary": "User management only — can view the user list and manage user access but has no content creation rights. Useful for HR or operations staff who manage team access.",
+    "whoIsThis": "HR / Operations / IT admin",
+    "canDo": ["View user list", "Manage user roles and access"],
+    "cannotDo": ["Cannot create or edit content", "Cannot publish"],
+    "isCustom": true,
+    "tier": 7
+  },
+  {
+    "id": "automation_system_user",
+    "title": "Automation System User",
+    "pmSummary": "Machine / bot account used by automated systems (e.g. news wire ingestion, wires import). Has full publish rights but cannot promote other users. Not a human role.",
+    "whoIsThis": "Automated system / Bot (e.g. news wire, TTS service)",
+    "canDo": ["Publish content programmatically", "Create and edit any post type", "Manage content meta"],
+    "cannotDo": ["Cannot promote users to admin"],
+    "isCustom": true,
+    "tier": 8
+  },
+  {
+    "id": "users_viewer",
+    "title": "Users Viewer",
+    "pmSummary": "Read-only access to the WordPress user list. Cannot create, edit or manage users — only view them. Useful for analytics or reporting access.",
+    "whoIsThis": "Analytics / Reporting staff",
+    "canDo": ["View list of all users"],
+    "cannotDo": ["Cannot edit user roles", "Cannot create or delete users", "Cannot access content"],
+    "isCustom": true,
+    "tier": 9
+  }
+]

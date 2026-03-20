@@ -1,0 +1,44 @@
+{
+  "id": "cache-invalidation",
+  "title": "Cache Invalidation",
+  "description": "Automatically purges Varnish and GraphQL caches when content is published or updated. Ensures frontend always serves fresh content.",
+  "pmSummary": "When an article is published or updated, the website cache clears automatically within seconds — so readers see the new version immediately without engineers having to manually 'clear the cache'. Fully automatic, nothing for editors to do.",
+  "whoUsesThis": "Invisible infrastructure. Editors benefit automatically every time they publish.",
+  "userFacing": "Readers see published/updated content within seconds of the editor hitting Publish.",
+  "status": "active",
+  "plugin": "client-mu-plugins/aj-cache-invalidation/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "client-mu-plugins/aj-cache-invalidation/inc/class-cache-invalidation.php"
+  ],
+  "flow": [
+    "Post transitions to/from publish",
+    "aj_async_post_update scheduled event fires",
+    "HTTP POST to WordPress REST cache invalidation endpoint",
+    "HTTP POST to GraphQL cache invalidation endpoint",
+    "Optional: mirrors to DR environment (aj-dr-cache-invalidation)"
+  ],
+  "cacheTargets": [
+    "WordPress REST API (Varnish)",
+    "GraphQL object cache",
+    "DR environment (optional)"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin",
+    "aje": "https://wordpress.aljazeera.com/wp-admin",
+    "default": "https://wordpress.aljazeera.com/wp-admin"
+  },
+  "previewNote": "Runs automatically on post publish/update. No visible UI — works behind the scenes.",
+  "featureAudience": "editor"
+}

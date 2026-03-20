@@ -1,0 +1,42 @@
+{
+  "id": "elasticsearch",
+  "title": "Elasticsearch / Enterprise Search",
+  "description": "Elasticsearch-powered search in the WordPress admin. All major content types are indexed. Used for admin search, internal linking suggestions and media search.",
+  "pmSummary": "Powers the search inside the CMS — when editors search for articles, images or videos within WordPress, Elasticsearch returns fast, relevant results. Also powers internal link suggestions (when you type to find an article to link to inside a story).",
+  "whoUsesThis": "All editors using the CMS search. Also used internally by the frontend search feature.",
+  "userFacing": "Site search for readers. In the CMS, fast article and media search for editors.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-enterprise-search/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "arc-mu-plugins/arc-enterprise-search/inc/namespace.php"
+  ],
+  "integrations": [
+    "Elasticsearch 8.x via WordPress VIP Search (ElasticPress)"
+  ],
+  "notes": [
+    "REST API requests bypass Elasticsearch — only admin searches use it",
+    "Post statuses beyond 'publish' are indexed for editorial searches",
+    "Language analyzer configurable via ep_analyzer_language filter"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aja": "https://www.aljazeera.net/search?q=%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86",
+    "aje": "https://www.aljazeera.com/search?q=Palestine",
+    "ajb": "https://balkans.aljazeera.net/pretraga?q=Palestina",
+    "ajc": "https://chinese.aljazeera.net",
+    "ajd": "https://doc.aljazeera.net",
+    "default": "https://www.aljazeera.net/search?q=%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86"
+  },
+  "featureAudience": "reader"
+}

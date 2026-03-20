@@ -1,0 +1,28 @@
+{
+  "id": "apple-news",
+  "title": "Apple News",
+  "description": "Export and sync articles to Apple News format. Allows AJE content to be published directly to the Apple News platform.",
+  "pmSummary": "AJE articles can be published to Apple News automatically when they go live on the website. Apple News readers on iPhone and iPad get AJE content in the Apple News app without any extra work from editors.",
+  "whoUsesThis": "AJE editors — automatic on publish. Readers who use the Apple News app on iOS.",
+  "userFacing": "AJE articles appear in the Apple News app on iPhone/iPad.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-apple-news/",
+  "sites": [
+    "aje"
+  ],
+  "featureFlags": [
+    "apple-news"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-apple-news/",
+    "client-mu-plugins/publish-to-apple-news/"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/sports/2026/3/19/senegal-instruct-lawyers-while-cafs-motsepe-defends-moroccos-afcon-award"
+  },
+  "previewNote": "Apple News format is exposed via article metadata headers (not a visible UI element). Open the article in Safari on iOS/macOS and click 'Add to Apple News' to see the integration.",
+  "featureAudience": "reader"
+}

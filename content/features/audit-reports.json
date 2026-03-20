@@ -1,0 +1,69 @@
+{
+  "id": "audit-reports",
+  "title": "Audit Reports",
+  "description": "CSV export tool for content metadata. Generates downloadable reports of post content, meta, and taxonomy data across any post type. Runs via WP Cron to avoid timeouts on large datasets. Gated by manage_audit_reports capability.",
+  "pmSummary": "Audit Reports lets editorial leads and managers download structured spreadsheets of content data — for example, all articles published in January with their topics, authors and sources. Useful for editorial audits, SEO reviews, performance analysis, or migrating content to other systems.",
+  "whoUsesThis": "Editorial managers, SEO teams, and platform team members who need data exports. Requires the manage_audit_reports permission.",
+  "userFacing": "Not visible to readers — internal editorial management tool only.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-export/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [],
+  "files": [
+    "arc-mu-plugins/arc-export/inc/namespace.php",
+    "arc-mu-plugins/arc-export/inc/articles-audit-report.php",
+    "arc-mu-plugins/arc-export/inc/settings.php",
+    "arc-mu-plugins/arc-export/assets/js/arc-article-audit-report.js"
+  ],
+  "integrations": [],
+  "exportedFields": {
+    "post": [
+      "ID",
+      "Title",
+      "Slug",
+      "Published date",
+      "Modified date",
+      "Content",
+      "Excerpt",
+      "Status",
+      "URL"
+    ],
+    "meta": [
+      "author",
+      "display_author"
+    ],
+    "taxonomies": [
+      "category (Topic)",
+      "where (Location)",
+      "source",
+      "post_tag",
+      "trending"
+    ]
+  },
+  "flow": [
+    "User goes to WP Admin → Articles Audit Reports",
+    "Selects post type(s) and date range (max 1 year)",
+    "Clicks 'Generate Report'",
+    "One-time WP Cron job scheduled immediately",
+    "Cron runs query in background (avoids request timeout)",
+    "Progress polled by JS every few seconds",
+    "CSV file generated and download link appears",
+    "User downloads CSV for analysis"
+  ],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/admin.php?page=arc-audit-reports",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/admin.php?page=arc-audit-reports",
+    "default": "https://wordpress.aljazeera.com/wp-admin/admin.php?page=arc-audit-reports"
+  },
+  "previewNote": "Found in WP Admin → Articles Audit Reports. Requires manage_audit_reports capability.",
+  "featureAudience": "editor"
+}

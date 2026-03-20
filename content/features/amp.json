@@ -1,0 +1,39 @@
+{
+  "id": "amp",
+  "title": "AMP (Accelerated Mobile Pages)",
+  "description": "AMP support for article and content pages. Generates AMP-compatible HTML versions of articles for fast mobile loading.",
+  "pmSummary": "AMP (Accelerated Mobile Pages) is a stripped-down version of each article page optimised for near-instant loading on mobile. Google and other platforms use AMP versions to serve articles faster in search results. Automatic — editors don't need to do anything extra.",
+  "whoUsesThis": "Mobile readers arriving from Google Search. Automatic — no editorial action needed.",
+  "userFacing": "Faster loading article pages on mobile, especially from Google Search.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-amp/",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "amp",
+    "content-types/post/support/amp"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-amp/",
+    "client-mu-plugins/amp/"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/amp/sports/2026/3/19/senegal-instruct-lawyers-while-cafs-motsepe-defends-moroccos-afcon-award",
+    "aja": "https://www.aljazeera.net/amp/news/2026/3/19/%D9%87%D9%84-%D8%AA%D8%B3%D8%B1%D8%B9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A",
+    "ajb": "https://balkans.aljazeera.net/amp/news/"
+  },
+  "previewNote": "AMP URLs follow the /amp/<path> pattern. Notice no heavy JS/CSS — stripped-down for Google Search fast-load. The ⚡ AMP badge shows in Google Search results.",
+  "featureAudience": "reader",
+  "highlightSelector": "amp-img, amp-video, amp-brightcove",
+  "highlightNote": "This IS the AMP page — notice no heavy JavaScript, no comment sections, minimal CSS. The URL starts with /amp/. Google Search shows ⚡ Fast badge for AMP pages.",
+  "highlightMode": "page"
+}

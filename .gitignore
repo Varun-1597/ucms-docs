@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Optional large generated assets
+public/screenshots/*.png

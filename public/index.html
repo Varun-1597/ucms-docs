@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJ Knowledge Hub — Al Jazeera Platform Docs</title>
+  <link rel="icon" type="image/svg+xml" href="/images/aj-logo.svg" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/chat.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="/images/aj-logo.svg" alt="Al Jazeera" class="logo-img" />
+        <div>
+          <div class="logo-text">Knowledge Hub</div>
+          <div class="logo-sub">Platform Documentation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Site filter -->
+    <div class="sidebar-section">
+      <div class="sidebar-label">Filter by Channel</div>
+      <div class="site-filters" id="siteFilters">
+        <button class="site-chip active" data-site="all">All</button>
+        <button class="site-chip" data-site="aja" data-color="#16a34a">AJA</button>
+        <button class="site-chip" data-site="aje" data-color="#2563eb">AJE</button>
+        <button class="site-chip" data-site="ajm" data-color="#d97706">AJM</button>
+        <button class="site-chip" data-site="ajb" data-color="#7c3aed">AJB</button>
+        <button class="site-chip" data-site="ajc" data-color="#dc2626">AJC</button>
+        <button class="site-chip" data-site="ajd" data-color="#0891b2">AJD</button>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+      <div class="sidebar-label">Product</div>
+      <a class="nav-item active" data-section="overview" href="#">
+        <span class="nav-icon">◈</span> Overview
+      </a>
+      <a class="nav-item" data-section="site-layout" href="#">
+        <span class="nav-icon">🖥</span> Site Layout
+      </a>
+      <a class="nav-item" data-section="features" href="#">
+        <span class="nav-icon">⚡</span> Features
+        <span class="nav-count" id="featuresCount">—</span>
+      </a>
+      <a class="nav-item" data-section="page-templates" href="#">
+        <span class="nav-icon">◻</span> Page Templates
+        <span class="nav-count" id="templatesCount">—</span>
+      </a>
+
+      <div class="sidebar-label" style="margin-top:14px">Editorial</div>
+      <a class="nav-item" data-section="post-types" href="#">
+        <span class="nav-icon">📄</span> Post Types
+        <span class="nav-count" id="postTypesCount">—</span>
+      </a>
+      <a class="nav-item" data-section="user-roles" href="#">
+        <span class="nav-icon">👤</span> User Roles
+        <span class="nav-count" id="rolesCount">—</span>
+      </a>
+      <a class="nav-item" data-section="taxonomies" href="#">
+        <span class="nav-icon">🏷</span> Taxonomies
+        <span class="nav-count" id="taxonomiesCount">—</span>
+      </a>
+
+      <div class="sidebar-label" style="margin-top:14px">Technical</div>
+      <a class="nav-item" data-section="plugins" href="#">
+        <span class="nav-icon">🧩</span> Plugins
+        <span class="nav-count" id="pluginsCount">—</span>
+      </a>
+      <a class="nav-item" data-section="rest-api" href="#">
+        <span class="nav-icon">🔗</span> REST API
+        <span class="nav-count" id="restApiCount">—</span>
+      </a>
+      <a class="nav-item" data-section="architecture" href="#">
+        <span class="nav-icon">🏗</span> Architecture
+      </a>
+      <a class="nav-item" data-section="releases" href="#">
+        <span class="nav-icon">🏷</span> Releases
+      </a>
+      <a class="nav-item" data-section="channels" href="#">
+        <span class="nav-icon">🌐</span> Channels
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="repos-label">Repos</div>
+      <a class="repo-link" href="https://github.com/ALJAZEERAPLUS/AJ-Harbinger-WordPress" target="_blank">WordPress</a>
+      <a class="repo-link" href="https://github.com/ALJAZEERAPLUS/AJ-Harbinger-GraphQL" target="_blank">GraphQL</a>
+      <a class="repo-link" href="https://github.com/ALJAZEERAPLUS/ucms" target="_blank">Frontend (ucms)</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-wrapper">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Overview</div>
+      </div>
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <span class="search-icon-pre">⌕</span>
+          <input class="search-input" id="searchInput" type="text" placeholder="Search features, post types, roles, API…" autocomplete="off" />
+          <kbd class="search-kbd">⌘K</kbd>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <!-- View mode toggle -->
+        <div class="view-mode-group" id="viewModeGroup" title="Switch view mode">
+          <button class="view-mode-btn" data-mode="pm" title="Non-Technical — for POs & PMs">👤 Non-Tech</button>
+          <button class="view-mode-btn active" data-mode="both" title="Both — full detail">⚡ Full</button>
+          <button class="view-mode-btn" data-mode="dev" title="Technical — for developers">💻 Dev</button>
+        </div>
+        <div class="sync-info" id="syncInfo">
+          <span class="sync-dot"></span>
+          <span id="syncLabel">Manual</span>
+        </div>
+        <button class="btn-sync" id="syncBtn">
+          <span class="sync-icon">↻</span> Sync
+        </button>
+        <button class="btn-theme" id="themeToggle">
+          <span id="themeIcon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search results dropdown -->
+    <div class="search-results" id="searchResults" style="display:none;"></div>
+
+    <!-- Content area -->
+    <main class="content" id="mainContent">
+      <div class="loading-state">Loading…</div>
+    </main>
+
+  </div>
+
+  <!-- Detail panel -->
+  <div class="panel-overlay" id="panelOverlay"></div>
+  <aside class="detail-panel" id="detailPanel">
+    <div class="panel-header">
+      <button class="panel-close" id="panelClose">✕</button>
+      <div class="panel-title" id="panelTitle"></div>
+      <div class="panel-badges" id="panelBadges"></div>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+
+  <!-- Sync modal -->
+  <div class="modal-overlay" id="syncModal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Sync with GitHub</span>
+        <button class="modal-close" id="syncModalClose">✕</button>
+      </div>
+      <div class="modal-body" id="syncModalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: false, theme: 'dark', themeVariables: { fontSize: '13px' } });</script>
+  <script src="/js/app.js"></script>
+  <script src="/js/sync.js"></script>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "category",
+    "slug": "category",
+    "label": "Topics",
+    "adminLabel": "Topics (internally: Categories)",
+    "pmSummary": "The primary classification for all news content. Called 'Topics' in the CMS (not 'Categories'). Every article must have at least one topic. Topics drive navigation, section pages and SEO URLs.",
+    "examples": ["Gaza", "Palestine", "Climate", "Sports", "Economy"],
+    "usedBy": ["article", "opinion", "blog", "liveblog", "gallery", "videos"],
+    "hierarchical": true,
+    "notes": "Renamed from 'category' to 'Topics' in admin UI. Powers the /topics-page REST endpoint and nav menus."
+  },
+  {
+    "id": "post_tag",
+    "slug": "post_tag",
+    "label": "Tags",
+    "adminLabel": "Tags",
+    "pmSummary": "Keywords attached to articles for additional discoverability. Less structured than Topics — more like hashtags. Editors add them to help surface articles in related content blocks.",
+    "examples": ["Benjamin Netanyahu", "Donald Trump", "Oil prices"],
+    "usedBy": ["article", "opinion", "blog", "liveblog", "gallery", "videos"],
+    "hierarchical": false,
+    "notes": "Standard WordPress post_tag taxonomy applied to all editorial post types."
+  },
+  {
+    "id": "where",
+    "slug": "where",
+    "label": "Where (Location)",
+    "adminLabel": "Where",
+    "pmSummary": "Geographic location taxonomy. Tags articles with the country or region the story is about. Used for location-based filtering and the 'where is this story happening?' context.",
+    "examples": ["Gaza", "Iran", "United States", "Middle East"],
+    "usedBy": ["article", "opinion", "blog"],
+    "hierarchical": false,
+    "notes": "Separate from Topics — specifically for geographic context."
+  },
+  {
+    "id": "programs",
+    "slug": "programs",
+    "label": "Programs",
+    "adminLabel": "Programs",
+    "pmSummary": "Links articles and episodes to a specific TV programme (e.g. 'Inside Story', 'The Stream'). Drives the programme page and allows grouping of content by show.",
+    "examples": ["Inside Story", "The Stream", "Talk to Al Jazeera", "Counting the Cost"],
+    "usedBy": ["article", "episode", "videos"],
+    "hierarchical": false,
+    "notes": "Each program is a term. Episode posts use this taxonomy to link to their parent programme."
+  },
+  {
+    "id": "trending",
+    "slug": "trending",
+    "label": "Trending",
+    "adminLabel": "Trending",
+    "pmSummary": "Used to flag stories as 'trending' for display in trending sections or widgets. Editors manually assign this to stories they want to highlight in trending feeds.",
+    "usedBy": ["article", "opinion"],
+    "hierarchical": false,
+    "notes": "Not auto-populated — editorial decision."
+  },
+  {
+    "id": "source",
+    "slug": "source",
+    "label": "Source",
+    "adminLabel": "Source",
+    "pmSummary": "Identifies the news source or wire service a story originated from (e.g. Reuters, AFP, Al Jazeera Staff). Important for attribution and editorial transparency.",
+    "examples": ["Al Jazeera Staff", "Reuters", "AFP", "AP"],
+    "usedBy": ["article", "opinion"],
+    "hierarchical": false
+  },
+  {
+    "id": "workflow-status",
+    "slug": "workflow-status",
+    "label": "Workflow Status",
+    "adminLabel": "Workflow Status",
+    "pmSummary": "Tracks where a piece of content is in the editorial workflow. Not visible to readers — internal only. Helps editors and chiefs see what's in progress, what needs review, what's on hold.",
+    "terms": ["In Progress", "Ready for Review", "Needs Copy Check", "Complete", "On Hold"],
+    "usedBy": ["article", "opinion", "blog", "liveblog", "gallery", "videos"],
+    "hierarchical": false,
+    "notes": "On Hold is restricted to chief_editor+ and blocks all publishing. Complete is required for audio generation on drafts."
+  },
+  {
+    "id": "internal",
+    "slug": "internal",
+    "label": "Internal",
+    "adminLabel": "Internal",
+    "pmSummary": "Internal editorial classification — not visible to readers. Used for internal tagging, analytics segmentation and editorial reporting purposes.",
+    "usedBy": ["article", "opinion"],
+    "hierarchical": false,
+    "notes": "Not exposed via public REST API."
+  },
+  {
+    "id": "internal_reporting",
+    "slug": "internal_reporting",
+    "label": "Internal Reporting",
+    "adminLabel": "Internal Reporting",
+    "pmSummary": "A more structured internal taxonomy used for editorial reporting dashboards. Tracks article type, editorial project, or reporting category for internal KPIs.",
+    "usedBy": ["article"],
+    "hierarchical": false,
+    "notes": "Requires manage_internal_reporting capability to assign."
+  },
+  {
+    "id": "country",
+    "slug": "country",
+    "label": "Country",
+    "adminLabel": "Country",
+    "pmSummary": "Links content to a specific country for geo-targeted experiences and filtering. More precise than 'Where' — specifically countries, not regions.",
+    "examples": ["Iran", "Qatar", "United States", "Israel"],
+    "usedBy": ["article", "opinion"],
+    "hierarchical": false,
+    "notes": "Requires manage_countries capability to manage terms."
+  },
+  {
+    "id": "credit",
+    "slug": "credit",
+    "label": "Media Credit",
+    "adminLabel": "Credit",
+    "pmSummary": "Photo and media attribution taxonomy. Tags images and media with the agency or photographer credit (e.g. 'Reuters', 'EPA', 'Al Jazeera').",
+    "examples": ["Reuters", "EPA/EFE", "AP Photo", "Al Jazeera"],
+    "usedBy": ["article", "gallery"],
+    "hierarchical": false
+  },
+  {
+    "id": "post_label",
+    "slug": "post_label",
+    "label": "Post Label",
+    "adminLabel": "Post Label",
+    "pmSummary": "Editorial labels visible to readers — content format or editorial flag badges like 'Explainer', 'Analysis', 'Opinion', 'Developing Story'. These appear on article cards and pages.",
+    "examples": ["Explainer", "Analysis", "Developing Story", "In Pictures", "Infographic"],
+    "usedBy": ["article", "opinion", "liveblog"],
+    "hierarchical": false,
+    "notes": "These are the coloured labels/badges displayed on article cards in the frontend."
+  },
+  {
+    "id": "sponsor_tax",
+    "slug": "sponsor_tax",
+    "label": "Sponsor",
+    "adminLabel": "Sponsor",
+    "pmSummary": "Links sponsored content to a specific sponsor/brand. Required for the Sponsored Content post type. Used to group all sponsored content from one brand together.",
+    "usedBy": ["sponsored"],
+    "hierarchical": false,
+    "notes": "Only accessible to roles with manage_sponsored_content capability."
+  },
+  {
+    "id": "series_taxonomy",
+    "slug": "series_taxonomy",
+    "label": "Series",
+    "adminLabel": "Series",
+    "pmSummary": "Groups articles that are part of a multi-part series. Allows readers to navigate between parts and for the CMS to surface the full series in one place.",
+    "examples": ["The Iran War Series", "Gaza Under Siege", "Climate Crisis Special"],
+    "usedBy": ["article", "opinion"],
+    "hierarchical": false
+  },
+  {
+    "id": "entity_category",
+    "slug": "entity_category",
+    "label": "Entity Category",
+    "adminLabel": "Entity Category",
+    "pmSummary": "Classifies named entities (people, organisations, places) by category. Used internally for structured data and potential knowledge graph features.",
+    "usedBy": ["article"],
+    "hierarchical": false
+  },
+  {
+    "id": "entity_type",
+    "slug": "entity_type",
+    "label": "Entity Type",
+    "adminLabel": "Entity Type",
+    "pmSummary": "The type of named entity — Person, Organisation, Location, Event. Works alongside Entity Category for structured content classification.",
+    "usedBy": ["article"],
+    "hierarchical": false
+  }
+]

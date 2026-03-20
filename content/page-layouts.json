@@ -1,0 +1,394 @@
+[
+  {
+    "id": "aja",
+    "channel": "aja",
+    "name": "Al Jazeera Arabic (AJA)",
+    "url": "https://www.aljazeera.net",
+    "rtl": true,
+    "sections": [
+      {
+        "id": "aja-header",
+        "label": "Navigation & Header",
+        "labelAr": "رأس الصفحة",
+        "icon": "🧭",
+        "height": 68,
+        "category": "navigation",
+        "features": ["feature-flags"],
+        "pagePosition": "top",
+        "liveUrl": "https://www.aljazeera.net",
+        "liveUrlNote": "Homepage — top of page",
+        "description": "Main navigation bar. Includes section links (News, Opinion, Maydan, Sport, Economy), Live TV button, search, and language selector. Feature flags control which sections are visible per site."
+      },
+      {
+        "id": "aja-breaking",
+        "label": "Breaking News Ticker",
+        "labelAr": "شريط الأخبار العاجلة",
+        "icon": "🔴",
+        "height": 44,
+        "category": "breaking",
+        "features": ["tv-breaking-news"],
+        "pagePosition": "top",
+        "liveUrl": "https://www.aljazeera.net",
+        "liveUrlNote": "Homepage — just below header",
+        "description": "Scrolling red breaking news ticker at the very top of the page. Editors toggle items on/off in WP Admin. Polled from TNO API every 2 minutes via WP Cron."
+      },
+      {
+        "id": "aja-hero",
+        "label": "Hero Story",
+        "labelAr": "القصة الرئيسية",
+        "icon": "📰",
+        "height": 360,
+        "category": "content",
+        "features": ["live-blog", "websockets"],
+        "contentTypes": ["article", "live-blog"],
+        "pagePosition": "upper",
+        "liveUrl": "https://www.aljazeera.net/news/liveblog/2026/3/18/%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D9%85%D9%82%D8%AA%D9%84",
+        "liveUrlNote": "Live blog — الحرب على إيران (active, Mar 2026)",
+        "description": "Full-width hero placement. Shows either the top article or an active live blog (with real-time updates via WebSockets). Managed via Homepage layout settings."
+      },
+      {
+        "id": "aja-top-stories",
+        "label": "Top Stories Grid",
+        "labelAr": "أبرز الأخبار",
+        "icon": "📋",
+        "height": 280,
+        "category": "content",
+        "features": ["cache-invalidation"],
+        "contentTypes": ["article"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.net/news/",
+        "liveUrlNote": "Dedicated /news/ page",
+        "description": "Grid of top news articles. Cards show thumbnail, title, section, and timestamp. Updated on publish via cache invalidation."
+      },
+      {
+        "id": "aja-opinion",
+        "label": "Opinion / مقالات",
+        "labelAr": "الرأي",
+        "icon": "✍️",
+        "height": 210,
+        "category": "content",
+        "features": ["co-authors"],
+        "contentTypes": ["opinion"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.net/opinion/",
+        "liveUrlNote": "Dedicated /opinion/ page",
+        "description": "Latest opinion pieces and columns. Shows writer photo, name, and article title. Co-Authors Plus handles bylines."
+      },
+      {
+        "id": "aja-video",
+        "label": "Video Section",
+        "labelAr": "الفيديو",
+        "icon": "🎥",
+        "height": 240,
+        "category": "media",
+        "features": ["brightcove"],
+        "contentTypes": ["video"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.net/videos/",
+        "liveUrlNote": "Dedicated /videos/ page",
+        "description": "Video content section powered by Brightcove. Featured video with autoplay on hover, plus a grid of recent videos."
+      },
+      {
+        "id": "aja-sports",
+        "label": "Sports / رياضة",
+        "labelAr": "رياضة",
+        "icon": "⚽",
+        "height": 200,
+        "category": "content",
+        "features": ["statsperform"],
+        "contentTypes": ["article"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.net/sport/",
+        "liveUrlNote": "Dedicated /sport/ page",
+        "description": "Sports news section with latest match results and scores from StatsPerform API. Filtered by Sports taxonomy."
+      },
+      {
+        "id": "aja-programs",
+        "label": "Programs / برامج",
+        "labelAr": "البرامج",
+        "icon": "📺",
+        "height": 180,
+        "category": "content",
+        "features": [],
+        "contentTypes": ["article"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.net/programs/",
+        "liveUrlNote": "Dedicated /programs/ page",
+        "description": "Al Jazeera TV programs and shows. Content linked to the Programs taxonomy. Editors assign articles to programs in the post editor."
+      },
+      {
+        "id": "aja-trending",
+        "label": "Trending / الأكثر تداولاً",
+        "labelAr": "الأكثر تداولاً",
+        "icon": "📈",
+        "height": 130,
+        "category": "content",
+        "features": ["elasticsearch"],
+        "pagePosition": "lower",
+        "liveUrl": "https://www.aljazeera.net/#trending",
+        "liveUrlNote": "Homepage — lower section",
+        "description": "Most-read and trending articles. Driven by the Trending taxonomy and Elasticsearch ranking."
+      },
+      {
+        "id": "aja-newsletter",
+        "label": "Newsletter Signup",
+        "labelAr": "النشرة البريدية",
+        "icon": "📧",
+        "height": 130,
+        "category": "engagement",
+        "features": ["newsletter"],
+        "pagePosition": "bottom",
+        "liveUrl": "https://www.aljazeera.net/#newsletter-section",
+        "liveUrlNote": "Homepage — near footer",
+        "description": "Email newsletter subscription form. Managed via Brevo (formerly Sendinblue). Subscribers receive daily Arabic news digest."
+      },
+      {
+        "id": "aja-footer",
+        "label": "Footer",
+        "labelAr": "التذييل",
+        "icon": "🔗",
+        "height": 160,
+        "category": "navigation",
+        "features": [],
+        "pagePosition": "bottom",
+        "liveUrl": "https://www.aljazeera.net/#footer",
+        "liveUrlNote": "Homepage — page footer",
+        "description": "Site footer with links to all AJ network channels, social media handles, terms, privacy policy, contact, and broadcast frequencies."
+      }
+    ]
+  },
+  {
+    "id": "aje",
+    "channel": "aje",
+    "name": "Al Jazeera English (AJE)",
+    "url": "https://www.aljazeera.com",
+    "rtl": false,
+    "sections": [
+      {
+        "id": "aje-header",
+        "label": "Navigation & Header",
+        "icon": "🧭",
+        "height": 68,
+        "category": "navigation",
+        "features": ["feature-flags", "amplitude"],
+        "pagePosition": "top",
+        "liveUrl": "https://www.aljazeera.com",
+        "liveUrlNote": "Homepage — top of page",
+        "description": "Top nav with section links (News, Features, Economy, Opinion, Sport), Watch Now (live TV), Search, and Sign In. Amplitude tracks all nav click interactions."
+      },
+      {
+        "id": "aje-breaking",
+        "label": "Breaking News Ticker",
+        "icon": "🔴",
+        "height": 44,
+        "category": "breaking",
+        "features": ["tv-breaking-news"],
+        "pagePosition": "top",
+        "liveUrl": "https://www.aljazeera.com",
+        "liveUrlNote": "Homepage — just below header",
+        "description": "Red breaking news ticker. Pulls from TNO API every 2 minutes. Editors manually activate/deactivate items in WP Admin."
+      },
+      {
+        "id": "aje-hero",
+        "label": "Hero Story",
+        "icon": "📰",
+        "height": 380,
+        "category": "content",
+        "features": ["live-blog", "websockets", "brightcove"],
+        "contentTypes": ["article", "live-blog", "video"],
+        "pagePosition": "upper",
+        "liveUrl": "https://www.aljazeera.com/news/liveblog/2026/3/19/iran-war-live-qatar-saudi-energy-sites-attacked-riyadh-says-trust-gone",
+        "liveUrlNote": "Live blog — Iran War (active, Mar 2026)",
+        "description": "Full-width hero — can be a top article, active live blog with real-time WebSockets updates, or a Brightcove featured video."
+      },
+      {
+        "id": "aje-top-stories",
+        "label": "Top Stories",
+        "icon": "📋",
+        "height": 300,
+        "category": "content",
+        "features": ["cache-invalidation", "websockets"],
+        "contentTypes": ["article"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.com/news/",
+        "liveUrlNote": "Dedicated /news/ page",
+        "description": "Latest top stories grid. Refreshes automatically on article publish via CDN cache invalidation. Live blog updates stream via WebSockets without page reload."
+      },
+      {
+        "id": "aje-listen",
+        "label": "Listen to Article (TTS)",
+        "icon": "🔊",
+        "height": 56,
+        "category": "media",
+        "features": ["listen-to-article"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.com/news/2026/3/19/eu-leaders-slam-hungarys-orban-for-blocking-ukraine-aid-package",
+        "liveUrlNote": "Article with 🔊 Listen button (live, Mar 2026)",
+        "description": "On individual article pages (not homepage), a 'Listen (X min)' button appears near the article title. Audio is auto-generated via GCP TTS on publish."
+      },
+      {
+        "id": "aje-push-prompt",
+        "label": "Push Notification Prompt",
+        "icon": "🔔",
+        "height": 48,
+        "category": "engagement",
+        "features": ["push-notifications"],
+        "pagePosition": "upper",
+        "liveUrl": "https://www.aljazeera.com",
+        "liveUrlNote": "Homepage — appears as overlay on first visit",
+        "description": "Browser push notification permission prompt shown to first-time visitors. Opt-in enables instant news alerts when articles are published."
+      },
+      {
+        "id": "aje-video",
+        "label": "Video Section",
+        "icon": "🎥",
+        "height": 260,
+        "category": "media",
+        "features": ["brightcove"],
+        "contentTypes": ["video"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.com/videos/",
+        "liveUrlNote": "Dedicated /videos/ page",
+        "description": "Latest video reports and documentaries. Brightcove video player with autoplay and related content grid."
+      },
+      {
+        "id": "aje-opinion",
+        "label": "Opinion Section",
+        "icon": "✍️",
+        "height": 220,
+        "category": "content",
+        "features": ["co-authors"],
+        "contentTypes": ["opinion"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.com/opinion/",
+        "liveUrlNote": "Dedicated /opinion/ page",
+        "description": "Opinion pieces with full author bylines (powered by Co-Authors Plus). Articles may have multiple co-authors."
+      },
+      {
+        "id": "aje-sports",
+        "label": "Sports Section",
+        "icon": "⚽",
+        "height": 200,
+        "category": "content",
+        "features": ["statsperform"],
+        "contentTypes": ["article"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://www.aljazeera.com/sports/",
+        "liveUrlNote": "Dedicated /sports/ page",
+        "description": "Sports news with live match data widgets from StatsPerform. Scores, league tables, and match previews embedded in articles."
+      },
+      {
+        "id": "aje-newsletter",
+        "label": "Newsletter Signup",
+        "icon": "📧",
+        "height": 130,
+        "category": "engagement",
+        "features": ["newsletter"],
+        "pagePosition": "bottom",
+        "liveUrl": "https://www.aljazeera.com/#newsletter-widget",
+        "liveUrlNote": "Homepage — near footer",
+        "description": "AJE newsletter subscription. Brevo-powered form — subscribers get The Stream daily digest and Breaking News alerts."
+      },
+      {
+        "id": "aje-apple-news",
+        "label": "Apple News Distribution",
+        "icon": "📱",
+        "height": 40,
+        "category": "distribution",
+        "features": ["apple-news"],
+        "pagePosition": "own-page",
+        "liveUrl": "https://apple.news/AJE",
+        "liveUrlNote": "AJE channel on Apple News app",
+        "description": "Not a visible section — articles are automatically pushed to Apple News on publish. Readers discover AJE content via the Apple News app."
+      },
+      {
+        "id": "aje-footer",
+        "label": "Footer",
+        "icon": "🔗",
+        "height": 160,
+        "category": "navigation",
+        "features": [],
+        "pagePosition": "bottom",
+        "liveUrl": "https://www.aljazeera.com/#footer",
+        "liveUrlNote": "Homepage — page footer",
+        "description": "Footer with AJ network links, social handles, privacy policy, terms, and accessibility statement."
+      }
+    ]
+  },
+  {
+    "id": "ajb",
+    "channel": "ajb",
+    "name": "Al Jazeera Balkans (AJB)",
+    "url": "https://balkans.aljazeera.net",
+    "rtl": false,
+    "sections": [
+      {
+        "id": "ajb-header", "label": "Navigation & Header", "icon": "🧭", "height": 68, "category": "navigation", "features": ["feature-flags"],
+        "pagePosition": "top", "liveUrl": "https://balkans.aljazeera.net", "liveUrlNote": "Homepage — top of page",
+        "description": "Navigation in Bosnian/Serbian/Croatian. Same codebase as AJA/AJE with Balkans-specific feature set (fantasia_ba)."
+      },
+      {
+        "id": "ajb-hero", "label": "Hero Story", "icon": "📰", "height": 360, "category": "content", "features": ["live-blog"],
+        "contentTypes": ["article", "live-blog"],
+        "pagePosition": "upper", "liveUrl": "https://balkans.aljazeera.net", "liveUrlNote": "Homepage — first large content block",
+        "description": "Top story or live blog. Balkans-focused coverage including regional politics, EU affairs, and local news."
+      },
+      {
+        "id": "ajb-top-stories", "label": "Top Stories", "icon": "📋", "height": 280, "category": "content", "features": [],
+        "contentTypes": ["article"],
+        "pagePosition": "own-page", "liveUrl": "https://balkans.aljazeera.net/news/", "liveUrlNote": "Dedicated /news/ page",
+        "description": "Regional and international news stories in Bosnian."
+      },
+      {
+        "id": "ajb-video", "label": "Video Section", "icon": "🎥", "height": 220, "category": "media", "features": ["brightcove"],
+        "pagePosition": "middle", "liveUrl": "https://balkans.aljazeera.net/video/", "liveUrlNote": "Dedicated /video/ page",
+        "description": "Brightcove video content for AJB audience."
+      },
+      {
+        "id": "ajb-newsletter", "label": "Newsletter Signup", "icon": "📧", "height": 130, "category": "engagement", "features": ["newsletter"],
+        "pagePosition": "bottom", "liveUrl": "https://balkans.aljazeera.net/#newsletter-section", "liveUrlNote": "Homepage — near footer",
+        "description": "Balkans newsletter subscription via Brevo."
+      },
+      {
+        "id": "ajb-footer", "label": "Footer", "icon": "🔗", "height": 140, "category": "navigation", "features": [],
+        "pagePosition": "bottom", "liveUrl": "https://balkans.aljazeera.net/#footer", "liveUrlNote": "Homepage — page footer",
+        "description": "AJB footer with AJ network links in local language."
+      }
+    ]
+  },
+  {
+    "id": "ajm",
+    "channel": "ajm",
+    "name": "Al Jazeera Mubasher (AJM)",
+    "url": "https://www.aljazeeramubasher.net",
+    "rtl": true,
+    "sections": [
+      {
+        "id": "ajm-header", "label": "Navigation & Header", "icon": "🧭", "height": 68, "category": "navigation", "features": ["feature-flags"],
+        "pagePosition": "top", "liveUrl": "https://www.aljazeeramubasher.net", "liveUrlNote": "Homepage — top of page",
+        "description": "Navigation for Mubasher live channel. Heavily focused on Live TV access."
+      },
+      {
+        "id": "ajm-live-player", "label": "Live TV Player", "icon": "📡", "height": 400, "category": "media", "features": ["brightcove", "websockets"],
+        "pagePosition": "upper", "liveUrl": "https://www.aljazeeramubasher.net", "liveUrlNote": "Homepage — dominant hero section",
+        "description": "The main attraction — a live streaming player prominent at the top. Mubasher is a 24-hour live news channel. Real-time ticker updates via WebSockets."
+      },
+      {
+        "id": "ajm-breaking", "label": "Breaking News Ticker", "icon": "🔴", "height": 44, "category": "breaking", "features": ["tv-breaking-news"],
+        "pagePosition": "top", "liveUrl": "https://www.aljazeeramubasher.net", "liveUrlNote": "Homepage — just below header",
+        "description": "High-frequency breaking news ticker. Mubasher updates more frequently than other channels."
+      },
+      {
+        "id": "ajm-news", "label": "Latest News", "icon": "📋", "height": 280, "category": "content", "features": [],
+        "contentTypes": ["article"],
+        "pagePosition": "middle", "liveUrl": "https://www.aljazeeramubasher.net/news/", "liveUrlNote": "Dedicated /news/ page",
+        "description": "Latest news articles supporting the live broadcast."
+      },
+      {
+        "id": "ajm-footer", "label": "Footer", "icon": "🔗", "height": 140, "category": "navigation", "features": [],
+        "pagePosition": "bottom", "liveUrl": "https://www.aljazeeramubasher.net/#footer", "liveUrlNote": "Homepage — page footer",
+        "description": "Mubasher footer with broadcast frequency and schedule information."
+      }
+    ]
+  }
+]

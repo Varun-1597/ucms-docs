@@ -1,0 +1,67 @@
+{
+  "id": "amplitude",
+  "title": "Amplitude Analytics",
+  "description": "Event tracking for CMS editor interactions — button clicks, navigation, live draft actions. Events sent to Amplitude from the WordPress admin.",
+  "pmSummary": "Tracks how editors use the CMS — which buttons they click, how they navigate, how often they use features like Live Draft. This data feeds into product decisions about CMS usability improvements.",
+  "whoUsesThis": "Product team uses the analytics data. Editors are tracked transparently while using the CMS.",
+  "userFacing": "Not visible to readers — this is internal CMS editor analytics only.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/inc/assets/js/admin-events-tracker.js",
+  "sites": [
+    "aja",
+    "ajb",
+    "ajc",
+    "ajd",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "amplitude-analytics",
+    "arc-analytics"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-core/inc/assets/js/admin-events-tracker.js",
+    "aj-core/inc/amplitude/analytics-helper.php",
+    "arc-mu-plugins/arc-core/inc/admin-customizations.php"
+  ],
+  "integrations": [
+    "Amplitude HTTP API (api2.amplitude.com)"
+  ],
+  "trackedEvents": [
+    {
+      "event": "ButtonPress",
+      "trigger": "Sidebar nav link click"
+    },
+    {
+      "event": "ButtonPress",
+      "trigger": "Add New button click"
+    },
+    {
+      "event": "ButtonPress",
+      "trigger": "Live Draft create/edit/publish"
+    },
+    {
+      "event": "ButtonPress",
+      "trigger": "View in Chartbeat link click (UCMS-21462)"
+    }
+  ],
+  "localisedData": {
+    "amplitudeApiKey": "From WP options",
+    "currentUserEmail": "Logged-in editor email",
+    "channel": "Site code (aja, aje etc.)",
+    "currentUserName": "Editor username",
+    "currentUserID": "WP user ID"
+  },
+  "tickets": [
+    "UCMS-21462"
+  ],
+  "lastUpdated": "2026-03-19",
+  "previewType": "admin",
+  "previewUrls": {
+    "aja": "https://wordpress.aljazeera.net/wp-admin/edit.php",
+    "aje": "https://wordpress.aljazeera.com/wp-admin/edit.php",
+    "default": "https://wordpress.aljazeera.com/wp-admin/edit.php"
+  },
+  "previewNote": "Invisible to end users — fires events on button clicks in WP Admin. View data in Amplitude dashboard.",
+  "featureAudience": "editor"
+}

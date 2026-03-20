@@ -1,0 +1,49 @@
+{
+  "id": "newsletter",
+  "title": "Newsletter / Brevo",
+  "description": "Newsletter management directly from the CMS. Supports Brevo (formerly Sendinblue) for email delivery. Editors can create, manage and send newsletters without leaving WordPress.",
+  "pmSummary": "Editors write and send email newsletters directly from the CMS — no need for a separate email tool. The newsletter content is built in WordPress, then delivered to subscribers via Brevo (email platform). AJA has an additional auto-select feature that pre-fills top stories.",
+  "whoUsesThis": "Newsletter editors and digital producers. Subscribers receive in their email.",
+  "userFacing": "Email newsletter in inbox. Also linked from a newsletter signup form on the website.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/inc/post-types/newsletter/",
+  "sites": [
+    "aja",
+    "ajb",
+    "aje",
+    "ajm"
+  ],
+  "featureFlags": [
+    "content-types/newsletter",
+    "content-types/newsletter/brevo",
+    "newsletter"
+  ],
+  "postTypes": [
+    "newsletter",
+    "brevo-newsletter"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-core/inc/post-types/newsletter/post-type.php",
+    "arc-mu-plugins/arc-core/inc/post-types/brevo-newsletter/post-type.php",
+    "arc-mu-plugins/arc-core/inc/post-types/brevo-newsletter/brevo-api-helper.php"
+  ],
+  "integrations": [
+    "Brevo API (BREVO_API_KEY env var)"
+  ],
+  "siteSpecific": {
+    "aja": "Brevo auto-select enabled (brevo-newsletter/autoselect)"
+  },
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/newsletters",
+    "aja": "https://www.aljazeera.net/stay-connected",
+    "ajb": "https://balkans.aljazeera.net/newsletter"
+  },
+  "previewNote": "The /newsletters page shows all available newsletter types with signup forms powered by Brevo (formerly Sendinblue). Email subscription managed through the ESP integration.",
+  "featureAudience": "reader",
+  "highlightSelector": ".newsletters-wrapper-form, .sib-newsletter-form-fields",
+  "highlightNote": "The newsletter signup form is on the /newsletters page. Readers subscribe by email — managed via Sendinblue/Brevo.",
+  "highlightMode": "element"
+}

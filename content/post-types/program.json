@@ -1,0 +1,1 @@
+{ "id": "program", "slug": "program", "label": "Program", "plural": "Programs", "description": "TV programme container. Parent of episode posts.", "sites": ["aja","ajb","ajd","aje","ajm"], "featureFlag": "content-types/program", "audioGeneration": false, "audioPlayback": false, "file": "arc-mu-plugins/arc-core/inc/post-types/program/post-type.php" }

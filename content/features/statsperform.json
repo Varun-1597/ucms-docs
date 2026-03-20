@@ -1,0 +1,39 @@
+{
+  "id": "statsperform",
+  "title": "StatsPerform Sports",
+  "description": "Sports fixtures and match data from the StatsPerform (Opta) API. Exposed via REST endpoint for frontend sports widgets.",
+  "pmSummary": "Brings live sports data — match fixtures, scores, standings — directly into the Al Jazeera website. Powers the sports fixtures widgets and match pages. The data comes from StatsPerform (Opta), the industry-standard sports data provider.",
+  "whoUsesThis": "Sports editors configure which fixtures to show. Readers check scores and fixtures.",
+  "userFacing": "Sports fixture tables, match scores, and standings widgets on the website.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-statsperform/",
+  "sites": [
+    "aje",
+    "aja"
+  ],
+  "featureFlags": [
+    "stats-perform/status"
+  ],
+  "files": [
+    "arc-mu-plugins/arc-statsperform/inc/class-statsperform-restendpoint.php"
+  ],
+  "integrations": [
+    "StatsPerform (Opta) API (STATSPERFORM_KEY env var)"
+  ],
+  "restEndpoints": [
+    "GET /wp-json/arc/v1/statsperform/fixtures"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aje": "https://www.aljazeera.com/sport/",
+    "aja": "https://www.aljazeera.net/sports/",
+    "ajb": "https://balkans.aljazeera.net/sport/"
+  },
+  "featureAudience": "reader",
+  "highlightSelector": "[class*=\"stats\"], [class*=\"match\"], [class*=\"score\"], .opta",
+  "highlightNote": "StatsPerform widgets are embedded in sports articles — match scores, standings, player stats. Visible on /sport/ pages during live matches.",
+  "highlightMode": "element",
+  "previewNote": "StatsPerform (Opta) widgets appear on sports pages during and after matches — live scores, standings, player stats. Look in any football/soccer match report for the stats widget."
+}

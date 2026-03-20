@@ -1,0 +1,31 @@
+{
+  "id": "auto-share-x",
+  "title": "Auto-share for X (Twitter)",
+  "description": "Automatically shares published articles to X (Twitter) from the CMS. AJE-only feature.",
+  "pmSummary": "AJE articles can be automatically posted to X (formerly Twitter) when published. The social team doesn't need to manually copy/paste. AJE has two X accounts — the main @AJEnglish account and @AJENews — both can be configured independently.",
+  "whoUsesThis": "AJE social/digital team. Readers on X who follow @AJEnglish.",
+  "userFacing": "Tweets from @AJEnglish on X linking to the published article.",
+  "status": "active",
+  "plugin": "arc-mu-plugins/arc-core/",
+  "sites": [
+    "aje"
+  ],
+  "featureFlags": [
+    "auto-share-for-x"
+  ],
+  "integrations": [
+    "X (Twitter) API (X_API_CREDENTIALS env var)",
+    "X API for AJE News (X_API_CREDENTIALS_AJENEWS env var)"
+  ],
+  "tickets": [],
+  "lastUpdated": "2026-03-19",
+  "previewType": "site",
+  "previewUrls": {
+    "aja": "https://x.com/AJArabic",
+    "aje": "https://x.com/AJEnglish",
+    "ajb": "https://x.com/AJBalkans",
+    "ajm": "https://x.com/AJMubasher",
+    "default": "https://x.com/AJArabic"
+  },
+  "featureAudience": "both"
+}
